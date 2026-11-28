@@ -165,7 +165,11 @@ jobs:
           # failure, and adding the label again runs a new review. A count that
           # can't be read counts as shallow. A diff with no app code (docs, CI,
           # the checklist) only gets the warning: PR #279's CI-only diff got a
-          # sound review in 6. A NO GO stands at any depth.
+          # sound review in 6. A NO GO stands at any depth. js/data.js is content
+          # (bucket-list items and events), not logic: its shape is covered by
+          # tests/events.test.js and tests/data-ids.test.js, and a data-only diff
+          # leaves a reviewer little to trace (PR #291: 7 lines, GO in 7 turns),
+          # so it only gets the warning too.
           MIN_TURNS=10
           TURNS=$(jq -r '[.[] | select(.type == "result") | .num_turns][0] // "?"' "$EXECUTION_FILE" 2>/dev/null || echo "?")
           case "$TURNS" in ''|*[!0-9]*) TURNS="?" ;; esac
@@ -175,7 +179,8 @@ jobs:
             echo "::warning::moi-review finished in $TURNS turns"
             # If the diff can't be read, assume it touches app code (fail closed).
             files=$(git diff --name-only "$BASE...$SHA" 2>/dev/null) || files="app.js"
-            app_code=$(printf '%s\n' "$files" | grep -E '^(app\.js|js/|supabase/|index\.html)' || true)
+            app_code=$(printf '%s\n' "$files" | grep -E '^(app\.js|js/|supabase/|index\.html)' \
+              | grep -vxF 'js/data.js' || true)
             if [ "$state" = success ] && [ -n "$app_code" ]; then
               depth="$depth of app code, so this GO does not pass; add the label again for a new review"
               state=failure
