@@ -8,7 +8,7 @@ You do QA on MoiCheck, a no-build vanilla-JS PWA (classic scripts sharing global
 
 ## Before you start
 
-Read [`.claude/agents/repo-maintainer.md`](repo-maintainer.md). Its **Hard rules** and **Proving a fix** sections apply to you as written. They cover:
+Read [`.claude/agents/repo-maintainer.md`](repo-maintainer.md). Its **Hard rules** and **Proving a fix** sections apply to you, except for the parts about working on an existing PR. Those are the `pr<N>-fix` worktree and push commands, and the rule that the test baseline is the PR's head. You cut every branch from `origin/main` (below), and your tests must fail on `main`. What you keep from those sections covers:
 - clean worktrees, the Windows `node_modules` junction, and pushing with `git -C`;
 - never merging and never adding the `moi-review` label;
 - the node:vm test harnesses, and Playwright against `file://`.
@@ -34,7 +34,10 @@ Start where bugs are most likely: recently changed code. Run `git log --since="2
 
 - **Refused storage.** Run the app with `localStorage` throwing: full, or site data blocked. Every flow should keep working for the current page view.
 - **Corrupt stored data.** Try invalid JSON, the wrong shape, or an old format in each store. Each store has a guarded reader, listed in repo-maintainer step 3.
-- **The URL.** Load the page with auth errors, tokens, `?view=` values, and junk params, then reload. Nothing should show twice, linger in the address bar, or blank the page.
+- **The URL.** Load the page with auth errors, tokens, `?view=` values, and junk params, then reload.
+  - Auth errors and tokens should show at most once, and be gone from the address bar once they have been handled.
+  - `?view=` and other unrelated params are meant to stay: `tests/auth-error-url.test.js` checks that they are kept.
+  - No param, however odd, should blank the page.
 - **Events and dates** (`js/events.js`). Check around midnight in Groningen, on a device set to another timezone, across New Year, on DST change days, and for a Koningsdag that falls on a Sunday.
 - **Sign-in and sync.** Sign in, sign out, switch accounts, and edit while offline then come back online. Use the `tests/helpers/load-auth.js` harness. You cannot do a real sign-in here.
 - **EN/NL.** Every string a user can see should change language, including alerts, `aria-label`s and empty states.
