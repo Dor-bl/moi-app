@@ -18,6 +18,9 @@ name: moi-review-learn
 # Actions can't open PRs in this repo (that setting is off), and a PR the owner
 # opens from the link gets CI, which one opened by GITHUB_TOKEN would not.
 #
+# Like moi-review-label.yml, it calls `claude -p` directly, which the plan's
+# monthly API credit covers; claude-code-action runs are not covered.
+#
 # Run it by hand on any PR, merged or not, with workflow_dispatch.
 
 on:
@@ -73,15 +76,17 @@ jobs:
           [ "$count" -gt 0 ] && git fetch -q origin "pull/$PR/head:pr-head"
           true
 
+      # Pinned: the version the last claude-code-action run used. Bump by hand.
+      - name: Install Claude Code
+        if: steps.misses.outputs.count != '0'
+        run: npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.332
+
       - name: Learn
-        id: learn
         if: steps.misses.outputs.count != '0'
         timeout-minutes: 12
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          prompt: |
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PROMPT: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ env.PR }}
 
@@ -124,33 +129,48 @@ jobs:
               `ci(moi-review): trace values held across an await`; else "".
             - reason: Markdown. Per finding: real or not, why moi-review missed
               it, and what you changed or why you changed nothing.
-          claude_args: |
-            --model claude-opus-5-5
-            --max-turns 40
-            --permission-mode default
-            --allowedTools "Read,Grep,Glob,Edit,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git blame:*),Bash(gh pr view:*)"
+        run: |
+          # The prompt and expressions come in through env, never spliced into the
+          # script. User settings only and no MCP servers: nothing in the checkout
+          # can add hooks or tools. The output goes to a file, not to the log.
+          claude -p <<<"$PROMPT" >"$RUNNER_TEMP/claude.json" \
+            --model claude-opus-5-5 \
+            --max-turns 40 \
+            --permission-mode default \
+            --setting-sources user \
+            --strict-mcp-config \
+            --no-session-persistence \
+            --output-format json \
+            --allowedTools "Read,Grep,Glob,Edit,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git blame:*),Bash(gh pr view:*)" \
             --json-schema '{"type":"object","properties":{"decision":{"type":"string","enum":["change","no_change"]},"title":{"type":"string"},"reason":{"type":"string"}},"required":["decision","title","reason"]}'
 
-      - name: List refused tool calls
+      - name: List cost and refused tool calls
         if: always() && steps.misses.outputs.count != '0'
-        env:
-          EXECUTION_FILE: ${{ steps.learn.outputs.execution_file }}
         run: |
-          # As in moi-review-label.yml: the action logs only a count of refused
-          # calls, so print which ones were refused.
-          if [ -f "$EXECUTION_FILE" ]; then
-            jq -r '.[] | select(.type == "result") | .permission_denials // [] | .[]
-              | "Refused: \(.tool_name) \(.tool_input.command // (.tool_input | tostring))"' \
-              "$EXECUTION_FILE" || true
+          # As in moi-review-label.yml.
+          OUT="$RUNNER_TEMP/claude.json"
+          if [ -s "$OUT" ]; then
+            jq -r '"Cost: $\(.total_cost_usd // "?")", (.permission_denials // [] | .[]
+              | "Refused: \(.tool_name) \(.tool_input.command // (.tool_input | tostring))")' \
+              "$OUT" || true
+          fi
+
+      - name: Report a failed run
+        if: failure()
+        run: |
+          # The final result message carries the API error (bad key, no credit, ...).
+          OUT="$RUNNER_TEMP/claude.json"
+          if [ -s "$OUT" ]; then
+            jq -r '"Claude result: \(.subtype): \(.result // "(no message)")"' "$OUT" || true
           fi
 
       - name: Publish the proposal
         if: steps.misses.outputs.count != '0'
         env:
-          RESULT: ${{ steps.learn.outputs.structured_output }}
           BRANCH: ${{ steps.misses.outputs.branch }}
           COUNT: ${{ steps.misses.outputs.count }}
         run: |
+          RESULT=$(jq -c .structured_output "$RUNNER_TEMP/claude.json")
           DECISION=$(jq -r .decision <<<"$RESULT")
           TITLE=$(jq -r .title <<<"$RESULT")
           T="$RUNNER_TEMP"
