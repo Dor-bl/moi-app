@@ -2791,9 +2791,13 @@ function setupEventListeners() {
             }
         } else {
             navigator.clipboard.writeText(text).then(() => {
-                const originalText = shareBtn.textContent;
                 shareBtn.textContent = t.copied;
-                setTimeout(() => shareBtn.textContent = originalText, 2000);
+                // Restore from the current language, not a saved label: a second
+                // click or a language switch inside the 2 s would otherwise put
+                // back "Copied to Clipboard!" or the old language's text (#283).
+                setTimeout(() => {
+                    shareBtn.textContent = UI_TRANSLATIONS[currentLang].shareMilestone;
+                }, 2000);
             });
         }
     });
