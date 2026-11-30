@@ -10,8 +10,9 @@ name: moi-review
 #
 # Claude only gets read-only tools here; the comment and the status are posted
 # by the steps after it, from its structured output. Each run is billed to the
-# ANTHROPIC_API_KEY repository secret. Fork PRs get no secrets and would fail;
-# this repo has none.
+# ANTHROPIC_API_KEY repository secret. It calls `claude -p` directly rather than
+# anthropics/claude-code-action: the plan's monthly API credit covers the first
+# and not the second. Fork PRs get no secrets and would fail; this repo has none.
 
 on:
   pull_request:
@@ -51,16 +52,32 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
+      # claude-code-action did this for us. The PR must not supply the checklist
+      # or instructions it is reviewed by, so these come from the base branch
+      # (files the PR adds there are removed). The diff and `git show HEAD:<path>`
+      # still show the PR's version.
+      - name: Use the base branch's checklist and agent config
+        env:
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+        run: |
+          for path in .claude .mcp.json .claude.json CLAUDE.md CLAUDE.local.md AGENTS.md GEMINI.md .ripgreprc; do
+            rm -rf "$path"
+            if git cat-file -e "$BASE:$path" 2>/dev/null; then
+              git checkout -q "$BASE" -- "$path"
+            fi
+          done
+
+      # Pinned: the version the last claude-code-action run used. Bump by hand.
+      - name: Install Claude Code
+        run: npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.332
+
       - name: Review
-        id: review
         # Well under the job's 20 minutes, so the failure steps below still get
         # time to set the status and remove the label.
         timeout-minutes: 12
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          prompt: |
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PROMPT: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
             BASE: origin/${{ github.event.pull_request.base.ref }}
@@ -69,7 +86,9 @@ jobs:
             .claude/skills/moi-review/SKILL.md. Read that file first and follow
             it, including "Reporting findings" and the "Do not flag" list.
             Also read CLAUDE.md. The PR head is checked out; see the change with
-            `git diff BASE...HEAD` or `gh pr diff`.
+            `git diff BASE...HEAD` or `gh pr diff`. On disk, .claude, CLAUDE.md,
+            GEMINI.md and other agent config are the base branch's; for the PR's
+            version of those, use `git show HEAD:<path>`.
 
             Review in two passes, in this order:
             1. Your own pass. Read the diff and the full body of every function
@@ -118,35 +137,39 @@ jobs:
               6. A visible **Not checked:** line, last, on one line.
               Put a blank line after each `<summary>` line and before
               `</details>`, or the Markdown inside will not render.
-          claude_args: |
-            --model claude-sonnet-5-5
-            --max-turns 40
-            --permission-mode default
-            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git blame:*),Bash(git status:*),Bash(git ls-files:*),Bash(git check-ignore:*),Bash(gh pr view:*),Bash(gh pr diff:*)"
+        run: |
+          # The prompt and expressions come in through env, never spliced into the
+          # script. User settings only and no MCP servers: nothing in the checkout
+          # can add hooks or tools. The output goes to a file, not to the log.
+          claude -p <<<"$PROMPT" >"$RUNNER_TEMP/claude.json" \
+            --model claude-sonnet-5-5 \
+            --max-turns 40 \
+            --permission-mode default \
+            --setting-sources user \
+            --strict-mcp-config \
+            --no-session-persistence \
+            --output-format json \
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git blame:*),Bash(git status:*),Bash(git ls-files:*),Bash(git check-ignore:*),Bash(gh pr view:*),Bash(gh pr diff:*)" \
             --json-schema '{"type":"object","properties":{"verdict":{"type":"string","enum":["GO","GO, with nits","NO GO"]},"summary":{"type":"string"},"comment":{"type":"string"}},"required":["verdict","summary","comment"]}'
 
-      - name: List refused tool calls
+      - name: List cost and refused tool calls
         if: always()
-        env:
-          EXECUTION_FILE: ${{ steps.review.outputs.execution_file }}
         run: |
-          # The action logs only a count of refused calls; print which ones, so
-          # a blocked command can be added to --allowedTools above.
-          if [ -f "$EXECUTION_FILE" ]; then
-            jq -r '.[] | select(.type == "result") | .permission_denials // [] | .[]
-              | "Refused: \(.tool_name) \(.tool_input.command // (.tool_input | tostring))"' \
-              "$EXECUTION_FILE" || true
+          # Print refused calls, so a blocked command can be added to
+          # --allowedTools above.
+          OUT="$RUNNER_TEMP/claude.json"
+          if [ -s "$OUT" ]; then
+            jq -r '"Cost: $\(.total_cost_usd // "?")", (.permission_denials // [] | .[]
+              | "Refused: \(.tool_name) \(.tool_input.command // (.tool_input | tostring))")' \
+              "$OUT" || true
           fi
 
       - name: Post the review and set the status
         env:
-          # Parsed with jq below rather than fromJSON(): GitHub evaluates step
-          # env even when an earlier failure skips this step, and fromJSON('')
-          # then logs a confusing "template is not valid" error.
-          RESULT: ${{ steps.review.outputs.structured_output }}
-          EXECUTION_FILE: ${{ steps.review.outputs.execution_file }}
           BASE: origin/${{ github.event.pull_request.base.ref }}
         run: |
+          OUT="$RUNNER_TEMP/claude.json"
+          RESULT=$(jq -c .structured_output "$OUT")
           VERDICT=$(jq -r .verdict <<<"$RESULT")
           SUMMARY=$(jq -r .summary <<<"$RESULT")
           COMMENT=$(jq -r .comment <<<"$RESULT")
@@ -171,7 +194,7 @@ jobs:
           # leaves a reviewer little to trace (PR #291: 7 lines, GO in 7 turns),
           # so it only gets the warning too.
           MIN_TURNS=10
-          TURNS=$(jq -r '[.[] | select(.type == "result") | .num_turns][0] // "?"' "$EXECUTION_FILE" 2>/dev/null || echo "?")
+          TURNS=$(jq -r '.num_turns // "?"' "$OUT" 2>/dev/null || echo "?")
           case "$TURNS" in ''|*[!0-9]*) TURNS="?" ;; esac
           if [ "$TURNS" = "?" ] || [ "$TURNS" -lt "$MIN_TURNS" ]; then
             depth="⚠️ only $TURNS turns: a shallow review"
@@ -198,13 +221,12 @@ jobs:
 
       - name: Report a failed run
         if: failure()
-        env:
-          EXECUTION_FILE: ${{ steps.review.outputs.execution_file }}
         run: |
-          # The action hides Claude's output; print only the final result
-          # message, which carries the API error (bad key, no credit, ...).
-          if [ -f "$EXECUTION_FILE" ]; then
-            jq -r '.[] | select(.type == "result") | "Claude result: \(.result // "(no message)")"' "$EXECUTION_FILE" || true
+          # Print only the final result message, which carries the API error (bad
+          # key, no credit, ...).
+          OUT="$RUNNER_TEMP/claude.json"
+          if [ -s "$OUT" ]; then
+            jq -r '"Claude result: \(if .is_error and .subtype == "success" then "API error" else .subtype end): \(.result // "(no message)")"' "$OUT" || true
           fi
           gh api "repos/$REPO/statuses/$SHA" -f state=error -f context=moi-review \
             -f description="Review run failed; see the run log" \
