@@ -73,8 +73,12 @@ jobs:
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Review misses on PR #$PR: $count"
           # The PR's own commits, for `git show <sha>:<path>` (squash merges drop them).
-          [ "$count" -gt 0 ] && git fetch -q origin "pull/$PR/head:pr-head"
-          true
+          # Claude Code refuses edits under .claude/ in a run with no one to ask, so
+          # it edits this copy; "Publish the proposal" copies it back and checks it.
+          if [ "$count" -gt 0 ]; then
+            git fetch -q origin "pull/$PR/head:pr-head"
+            cp "$SKILL" .moi-learn/SKILL.md
+          fi
 
       # Pinned: the version the last claude-code-action run used. Bump by hand.
       - name: Install Claude Code
@@ -116,7 +120,9 @@ jobs:
                Prefer widening or rewording an existing line. Add at most one new
                bullet, worded as a general check rather than this one bug, and
                end it with a short "(PR #<n>: ...)" note like the existing ones.
-               Never delete or loosen a rule, and edit no other file.
+               Never delete or loosen a rule. Make the edit in
+               .moi-learn/SKILL.md, a copy of SKILL.md that the workflow copies
+               back (.claude/ is read-only here), and edit no other file.
 
             Make at most one change for the whole PR, and none if the checklist
             already covers what was missed. A list that only grows gets stricter
@@ -161,7 +167,7 @@ jobs:
           # The final result message carries the API error (bad key, no credit, ...).
           OUT="$RUNNER_TEMP/claude.json"
           if [ -s "$OUT" ]; then
-            jq -r '"Claude result: \(.subtype): \(.result // "(no message)")"' "$OUT" || true
+            jq -r '"Claude result: \(if .is_error and .subtype == "success" then "API error" else .subtype end): \(.result // "(no message)")"' "$OUT" || true
           fi
 
       - name: Publish the proposal
@@ -176,6 +182,8 @@ jobs:
           T="$RUNNER_TEMP"
           jq -r .reason <<<"$RESULT" > "$T/reason.md"
           RUN_URL="${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}"
+
+          cp .moi-learn/SKILL.md "$SKILL"
 
           # Whatever Claude returned, the only file it may touch is SKILL.md, and
           # only a little of it: one bullet added or reworded.

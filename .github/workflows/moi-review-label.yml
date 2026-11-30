@@ -226,7 +226,7 @@ jobs:
           # key, no credit, ...).
           OUT="$RUNNER_TEMP/claude.json"
           if [ -s "$OUT" ]; then
-            jq -r '"Claude result: \(.subtype): \(.result // "(no message)")"' "$OUT" || true
+            jq -r '"Claude result: \(if .is_error and .subtype == "success" then "API error" else .subtype end): \(.result // "(no message)")"' "$OUT" || true
           fi
           gh api "repos/$REPO/statuses/$SHA" -f state=error -f context=moi-review \
             -f description="Review run failed; see the run log" \
