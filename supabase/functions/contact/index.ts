@@ -134,18 +134,6 @@ Deno.serve(async (req: Request) => {
         return json({ error: 'Expected application/json.' }, 415, origin);
     }
 
-    // Ordering matters: the media-type rejection above must come first, or those
-    // requests spend the visitor's bucket. An attacker page could then fire
-    // three no-cors posts from someone's browser and have that person's real
-    // submission answered with a 429.
-    // No address means no bucket. Sharing one across every header-less caller
-    // would let a handful of them lock each other out, which is worse than the
-    // spam this is meant to slow down — the honeypot and validation still apply.
-    const ip = clientIp(req);
-    if (ip && rateLimited(ip)) {
-        return json({ error: 'Too many messages, please try again shortly.' }, 429, origin);
-    }
-
     let body: unknown;
     try {
         body = await req.json();
@@ -185,6 +173,20 @@ Deno.serve(async (req: Request) => {
     }
     if (subject && !SUBJECTS.has(subject)) {
         return json({ error: 'Unknown subject.' }, 400, origin);
+    }
+
+    // Only a request that would actually send mail spends the bucket. The
+    // media-type, JSON, honeypot and field checks above all answer without
+    // sending anything, so counting them would let a visitor who got the form
+    // wrong a few times be refused once they fix it, and would let an attacker
+    // page fire no-cors posts from someone's browser to have that person's real
+    // submission answered with a 429.
+    // No address means no bucket. Sharing one across every header-less caller
+    // would let a handful of them lock each other out, which is worse than the
+    // spam this is meant to slow down — the honeypot and validation still apply.
+    const ip = clientIp(req);
+    if (ip && rateLimited(ip)) {
+        return json({ error: 'Too many messages, please try again shortly.' }, 429, origin);
     }
 
     const apiKey = Deno.env.get('RESEND_API_KEY');

@@ -128,9 +128,6 @@ test('missing and malformed fields are refused', async () => {
         { ...valid, subject: 'Something we never offer' },
         { ...valid, message: 'x'.repeat(5001) },
     ];
-    // A distinct address per case: the rate limit is applied before validation,
-    // so reusing one would answer 429 partway through and prove nothing about
-    // the validation itself.
     for (const [i, body] of cases.entries()) {
         const res = await post(body, { ip: `192.0.2.${i + 1}` });
         assert.equal(res.status, 400, 'expected 400 for ' + JSON.stringify(body).slice(0, 60));
@@ -143,8 +140,6 @@ test('a no-cors content type is refused before anything is sent', async () => {
     // safelist, so a page on any origin can post a JSON body with it and skip
     // the preflight entirely. Requiring application/json is what forces the
     // preflight, and with it the origin check, back into the path.
-    // A distinct address per case: the rate limit is checked first, so reusing
-    // one would answer 429 partway through and prove nothing about the type.
     for (const [i, contentType] of ['text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data', null].entries()) {
         const res = await post(valid, { origin: 'https://evil.example', ip: `198.51.100.6${i}`, contentType });
         assert.equal(res.status, 415, 'expected 415 for ' + contentType);
@@ -162,6 +157,19 @@ test('a rejected media type does not spend the visitor\'s rate-limit bucket', as
     }
     const real = await post(valid, { ip });
     assert.equal(real.status, 200, 'the visitor must still be able to write to us');
+    assert.equal(resendCalls.length, 1);
+});
+
+test('rejected submissions do not spend the visitor\'s rate-limit bucket', async () => {
+    // Someone who gets the form wrong a few times must still be able to send
+    // the corrected message (#282).
+    const ip = '198.51.100.92';
+    const codes = [];
+    codes.push((await post({ ...valid, email: 'a@b' }, { ip })).status);
+    codes.push((await post({ ...valid, message: 'x'.repeat(5001) }, { ip })).status);
+    codes.push((await post({ ...valid, message: 'x'.repeat(5001) }, { ip })).status);
+    codes.push((await post(valid, { ip })).status);
+    assert.deepEqual(codes, [400, 400, 400, 200]);
     assert.equal(resendCalls.length, 1);
 });
 
