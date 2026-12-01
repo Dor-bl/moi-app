@@ -413,10 +413,12 @@ function overlaps(a, b) {
 // one entry and not three. A borrowed meaning that reads the same as the right
 // answer (or as the other borrowed one), or that the data marks as overlapping
 // with it, is skipped, otherwise two buttons would both be right. The order is
-// seeded by the day, the word and the language, so the right answer is not
-// always in the same slot and does not move on reload.
+// seeded by the day and the word, not the language, so the right answer is not
+// always in the same slot, does not move on reload, and a language switch shows
+// the same words translated. Each option carries an `id` (the source word's id,
+// or 'decoy') so a pick can be matched across languages.
 function quizOptionsFor(word, lang, dateKey, words = GRONINGS_WORDS) {
-    const seed = `${dateKey}|${word.id}|${lang}`;
+    const seed = `${dateKey}|${word.id}`;
     const answer = word.meaning[lang];
     const normalise = text => text.trim().toLowerCase();
 
@@ -425,7 +427,7 @@ function quizOptionsFor(word, lang, dateKey, words = GRONINGS_WORDS) {
     const decoy = word.decoy?.[lang];
     if (decoy && !taken.has(normalise(decoy))) {
         taken.add(normalise(decoy));
-        distractors.push({ text: decoy, correct: false });
+        distractors.push({ id: 'decoy', text: decoy, correct: false });
     }
     const others = words
         .filter(other => other.id !== word.id && !overlaps(word, other))
@@ -434,12 +436,12 @@ function quizOptionsFor(word, lang, dateKey, words = GRONINGS_WORDS) {
         const text = other.meaning[lang];
         if (taken.has(normalise(text))) continue;
         taken.add(normalise(text));
-        distractors.push({ text, correct: false });
+        distractors.push({ id: other.id, text, correct: false });
         if (distractors.length === 2) break;
     }
 
     const options = distractors;
-    options.splice(hashString(seed) % (options.length + 1), 0, { text: answer, correct: true });
+    options.splice(hashString(seed) % (options.length + 1), 0, { id: word.id, text: answer, correct: true });
     return options;
 }
 

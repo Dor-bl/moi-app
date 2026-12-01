@@ -963,7 +963,7 @@ function renderWordOfDay() {
             if (option.correct) button.classList.add('is-correct');
             // `picked` is only set in this page view (see handleWordOptionClick),
             // so after a reload a wrong answer shows the right one and nothing else.
-            else if (option.text === answered.picked) button.classList.add('is-wrong');
+            else if (option.id === answered.picked) button.classList.add('is-wrong');
         }
         group.appendChild(button);
     });
@@ -1074,8 +1074,9 @@ function handleWordOptionClick(button) {
     // answers yesterday's word, and the re-render below then shows today's.
     wordProgress = recordWordAnswer(wordQuiz.today, wordQuiz.word.id, option.correct, wordProgress);
     // `picked` is for the re-render to mark the chosen button; it is kept in
-    // memory only, the stored record holds just the verdict.
-    wordProgress[wordQuiz.today].picked = option.text;
+    // memory only, the stored record holds just the verdict. It is the option's
+    // id, not its text, so the mark survives a language switch.
+    wordProgress[wordQuiz.today].picked = option.id;
 
     wordExpanded = true;
 

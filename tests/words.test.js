@@ -214,3 +214,15 @@ test('a refused setting write does not throw', () => {
     assert.doesNotThrow(() => saveWordSetting('off'));
     assert.equal(readWordSetting(), 'on');
 });
+
+// #284: a wrong pick is remembered by option id, so after a language switch the
+// same option must still be on the card, or nothing can be marked wrong.
+test('a language switch keeps the same options, so a wrong pick can still be marked', () => {
+    for (const day of days('2026-01-01', 730)) {
+        const word = wordForDate(day);
+        const ids = lang => quizOptionsFor(word, lang, day).map(o => o.id);
+        const en = ids('en');
+        assert.equal(new Set(en.filter(Boolean)).size, 3, `${word.id} on ${day}: options need distinct ids`);
+        assert.deepEqual(ids('nl'), en, `${word.id} on ${day}`);
+    }
+});
