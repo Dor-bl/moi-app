@@ -1409,6 +1409,94 @@ const EVENTS = [
         location: { en: 'Vesting Bourtange, Westerwolde', nl: 'Vesting Bourtange, Westerwolde' },
         tip: { en: 'The star fort of Bourtange is lit up with thousands of lights and dozens of Christmas trees on its ramparts, and nearly 100 stalls spread over its squares and bastions, with choirs, street theatre and plenty of glühwein. Saturdays run until 21:00, and the evening, once it is dark, is when it is at its best; Sundays close at 18:00. Entry is €4.50 online or €5 at the gate from age 6, under-6s are free, parking is free, and dogs are not allowed. This is the last of three weekends.', nl: 'De vesting Bourtange baadt in duizenden lichtjes, met tientallen verlichte kerstbomen op de wallen en bijna honderd kramen verspreid over de pleinen en bastions, plus koren, straattheater en natuurlijk glühwein. Op zaterdag is de markt open tot 21.00 uur, en juist als het donker wordt is het op zijn mooist; op zondag sluit hij om 18.00 uur. Entree is €4,50 online of €5 aan de kassa vanaf 6 jaar, kinderen tot 6 jaar en parkeren zijn gratis, en honden mogen niet mee. Dit is het laatste van drie weekenden.' },
         url: 'https://www.bourtange.nl/events/kerstmarkt/'
+    },
+    {
+        id: 'zweedse-kerstmarkt-2026',
+        date: '2026-12-12',
+        endDate: '2026-12-13',
+        // Per zweedsekerstmarkt.nl, /praktische-informatie/ and /reisinformatie/
+        // (read 2 December 2026): Saturday 12 and Sunday 13 December, 10:00 -
+        // 17:00, €10, under-12s free, dogs on a lead allowed, the quietest time
+        // is from about 14:00, parking at the factory is limited and closes
+        // after 17:00, free shuttle bus from P+R Hoogkerk, bus 8 to Atoomweg.
+        startTime: '10:00',
+        endTime: '17:00',
+        title: { en: 'Swedish Christmas market (Zweedse Kerstmarkt)', nl: 'Zweedse Kerstmarkt' },
+        location: { en: 'Oude Suikerfabriek, Suikerlaan 10', nl: 'Oude Suikerfabriek, Suikerlaan 10' },
+        tip: { en: 'For one weekend the old sugar factory on the west side of the city becomes the biggest indoor Christmas market in the north: more than 100 pop-up shops selling Scandinavian, natural and handmade things, with glögg and Swedish treats, Christmas choirs and live music, four big seating areas, and workshops and activities for children. It is open 10:00 to 17:00 on both days. Entry is €10 and under-12s go free. An online ticket guarantees you get in, while sales at the door stop once it is full. Mornings are busiest; the organisers say it gets quieter from about 14:00. Parking at the factory is limited and closes after 17:00, so cycle, take bus 8 to the Atoomweg stop and walk over the Bietenbrug, or park at P+R Hoogkerk and take the free shuttle bus. Dogs on a lead are welcome.', nl: 'Eén weekend lang is de Oude Suikerfabriek aan de westkant van de stad de grootste overdekte kerstmarkt van het Noorden: ruim honderd pop-up shops met Scandinavische, natuurlijke en handgemaakte spullen, plus glögg en Zweedse lekkernijen, kerstkoren en livemuziek, vier grote terrassen en workshops en activiteiten voor kinderen. De markt is beide dagen open van 10.00 tot 17.00 uur. De entree is €10, kinderen tot 12 jaar mogen gratis mee. Met een online ticket kom je gegarandeerd binnen; aan de deur stopt de verkoop zodra het vol is. \'s Ochtends is het het drukst, en volgens de organisatie wordt het vanaf een uur of twee rustiger. Parkeren bij de fabriek kan maar beperkt en de terreinen sluiten na 17.00 uur, dus kom op de fiets, neem bus 8 naar halte Atoomweg en loop over de Bietenbrug, of parkeer op P+R Hoogkerk en pak de gratis pendelbus. Honden zijn welkom, aangelijnd.' },
+        url: 'https://www.zweedsekerstmarkt.nl/',
+        // De Suiker Events, Suikerlaan 10: OpenStreetMap's events-venue node
+        // (53.21023, 6.53761) and the Visit Groningen listing's geo (53.210544,
+        // 6.537795) agree to within ~40m, so the centre sits between them. The
+        // walk-in route the organiser describes, from Energieweg 9 over the
+        // Bietenbrug, starts ~200m north; 400m covers it and the factory with
+        // margin for a weak fix indoors, since the point is not yet tapped on site.
+        // It also reaches the new Suikerzijde homes nearby, which is acceptable:
+        // the badge was never proof.
+        checkIn: { coords: [53.2104, 6.5377], radius: 400 },
+        badge: {
+            icon: '🐎',
+            title: { en: 'God Jul, Groningen', nl: 'God Jul, Groningen' },
+            desc: {
+                en: 'Checked in at the Swedish Christmas market in the old sugar factory!',
+                nl: 'Ingecheckt op de Zweedse Kerstmarkt in de Oude Suikerfabriek!'
+            }
+        }
+    },
+    {
+        id: 'kerstmarkt-tolbert-2026',
+        date: '2026-12-12',
+        endDate: '2026-12-13',
+        // Hours from the organiser's own poster, posted by Stichting Volksvermaken
+        // Tolbert on its Facebook page on 15 November 2026 (read 2 December 2026):
+        // Saturday 12 December 12:00 - 21:00, Sunday 13 December 11:00 - 17:00,
+        // HJC Manege, Christmas tree sale. The 21st edition, the live music and
+        // free entry are from the same post's text as reproduced on the Visit
+        // Groningen listing. volksvermakentolbert.nl serves an untrusted TLS
+        // certificate, so the listing is the url.
+        hours: {
+            '2026-12-12': ['12:00', '21:00'],
+            '2026-12-13': ['11:00', '17:00']
+        },
+        free: true,
+        title: { en: 'Tolbert Christmas market', nl: 'Kerstmarkt Tolbert' },
+        location: { en: 'HJC Manege, Hoofdstraat 53, Tolbert', nl: 'HJC Manege, Hoofdstraat 53, Tolbert' },
+        tip: { en: 'For the 21st year, Tolbert\'s village events foundation turns the HJC riding hall into a covered Christmas market, with a few dozen stalls of Christmas decorations and gifts, and Christmas trees for sale. There is live music on both afternoons: Bert Solo on Saturday and Nelleke Honning on Sunday. Entry is free. Saturday runs from 12:00 until 21:00, Sunday from 11:00 to 17:00. Tolbert is a village in the Westerkwartier, west of the city near Leek.', nl: 'Voor de 21e keer tovert Stichting Volksvermaken Tolbert de HJC Manege om tot een overdekte kerstmarkt, met enkele tientallen standhouders vol kerstartikelen en cadeaus, en een kerstbomenverkoop. Beide middagen is er livemuziek: zaterdag van Bert Solo en zondag van Nelleke Honning. De toegang is gratis. Zaterdag ben je welkom van 12.00 tot 21.00 uur, zondag van 11.00 tot 17.00 uur. Tolbert is een dorp in het Westerkwartier, ten westen van de stad bij Leek.' },
+        url: 'https://www.visitgroningen.nl/nl/doen/uitgaan/1218361352/kerstmarkt-tolbert-1'
+    },
+    {
+        id: 'kerstmarkt-winterfestival-scheemda-2026',
+        date: '2026-12-19',
+        endDate: '2026-12-20',
+        // Per the organiser's own site, suikermarkten.nl (read 3 December 2026):
+        // "Kerstmarkt 19&20 december (De Toekomst Scheemda)", 10:00 - 18:00,
+        // tickets at the door, free parking, Fabriek De Toekomst,
+        // Scheemdermeersterweg 37. The organiser's press release in Westerwolde
+        // Actueel (1 December 2026) gives the same dates, hours and address.
+        // Visit Groningen's listing says Toekomstkade 1; the organiser's address
+        // is used. The site's entry price line is ambiguous for children and may
+        // be the summer market's, so no price is stated.
+        startTime: '10:00',
+        endTime: '18:00',
+        title: { en: 'Christmas market & Winter Festival in Scheemda', nl: 'Kerstmarkt Winterfestival Scheemda' },
+        location: { en: 'Fabriek De Toekomst, Scheemdermeersterweg 37, Scheemda', nl: 'Fabriek De Toekomst, Scheemdermeersterweg 37, Scheemda' },
+        tip: { en: 'The people behind the Suikermarkt put on a winter edition in De Toekomst, the old strawboard factory in Scheemda, which fills up with lights and market stalls for a weekend, indoors and out of the wind and rain. Browse for candles, jewellery, chocolate, Christmas jumpers, woollen socks, baubles and more, warm up with glühwein in the brown café or on the stove benches, and eat from the food trucks, from BBQ and bratwurst to wraps and poffertjes. It is open 10:00 to 18:00 on both days, tickets are sold at the door, and parking is free. Scheemda is in Oldambt, east of the city, and the factory sits right by the A7.', nl: 'De makers van de Suikermarkt organiseren een winterse editie in De Toekomst, de oude strokartonfabriek in Scheemda, die een weekend lang vol lichtjes en marktkramen staat, binnen en beschermd tegen wind en regen. Struin langs kramen met kaarsen, sieraden, chocolade, kersttruien, wollen sokken, kerstballen en nog veel meer, warm op met glühwein in het bruine café of op de kachelbanken, en eet iets bij de foodtrucks, van BBQ en bratwurst tot wraps en poffertjes. De markt is beide dagen open van 10.00 tot 18.00 uur, kaarten koop je aan de deur en parkeren is gratis. Scheemda ligt in Oldambt, ten oosten van de stad, en de fabriek ligt direct aan de A7.' },
+        url: 'https://www.suikermarkten.nl/'
+    },
+    {
+        id: 'winterkerstfair-veendam-2026',
+        date: '2026-12-19',
+        endDate: '2026-12-20',
+        // Dates from the organiser, Centrum Veendam: its "Evenementen 2026" page
+        // (centrumveendam.nl/home-v2/, read 2 December 2026) lists "Ven van
+        // Dickens, 19 december, 20 december". No opening hours are published
+        // there or on the Visit Groningen listing, so none are set. The Dickens
+        // characters, carriages, ice rink and stalls are from Visit Groningen's
+        // own post of 2 December 2026.
+        title: { en: 'Winter Christmas fair & Dickens festival in Veendam', nl: 'Winterkerstfair & Dickens Festival Veendam' },
+        location: { en: 'Town centre and Veenlustplein, Veendam', nl: 'Centrum en Veenlustplein, Veendam' },
+        tip: { en: 'Veendam\'s town centre turns into a winter fair for a weekend, together with its Dickens festival: more than fifty characters from Dickens\'s stories in costume, horse-drawn carriages, an ice rink, and winter market stalls all through the centre. The opening hours have not been published yet, so check Centrum Veendam\'s socials before you set off. Veendam is south-east of the city, past Hoogezand.', nl: 'Het centrum van Veendam verandert een weekend lang in een winterse fair, samen met het Dickens Festival: ruim vijftig Dickensfiguren in kostuum, koetsjes, een kunstijsbaan en winterse kramen door het hele centrum. De openingstijden zijn nog niet bekend, dus kijk even op de socials van Centrum Veendam voordat je gaat. Veendam ligt ten zuidoosten van de stad, voorbij Hoogezand.' },
+        url: 'https://www.visitgroningen.nl/nl/doen/uitgaan/3829469500/wintermarkt-dickens-festival'
     }
 ];
 
