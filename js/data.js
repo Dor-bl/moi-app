@@ -1424,7 +1424,24 @@ const EVENTS = [
         title: { en: 'Swedish Christmas market (Zweedse Kerstmarkt)', nl: 'Zweedse Kerstmarkt' },
         location: { en: 'Oude Suikerfabriek, Suikerlaan 10', nl: 'Oude Suikerfabriek, Suikerlaan 10' },
         tip: { en: 'For one weekend the old sugar factory on the west side of the city becomes the biggest indoor Christmas market in the north: more than 100 pop-up shops selling Scandinavian, natural and handmade things, with glögg and Swedish treats, Christmas choirs and live music, four big seating areas, and workshops and activities for children. It is open 10:00 to 17:00 on both days. Entry is €10 and under-12s go free. An online ticket guarantees you get in, while sales at the door stop once it is full. Mornings are busiest; the organisers say it gets quieter from about 14:00. Parking at the factory is limited and closes after 17:00, so cycle, take bus 8 to the Atoomweg stop and walk over the Bietenbrug, or park at P+R Hoogkerk and take the free shuttle bus. Dogs on a lead are welcome.', nl: 'Eén weekend lang is de Oude Suikerfabriek aan de westkant van de stad de grootste overdekte kerstmarkt van het Noorden: ruim honderd pop-up shops met Scandinavische, natuurlijke en handgemaakte spullen, plus glögg en Zweedse lekkernijen, kerstkoren en livemuziek, vier grote terrassen en workshops en activiteiten voor kinderen. De markt is beide dagen open van 10.00 tot 17.00 uur. De entree is €10, kinderen tot 12 jaar mogen gratis mee. Met een online ticket kom je gegarandeerd binnen; aan de deur stopt de verkoop zodra het vol is. \'s Ochtends is het het drukst, en volgens de organisatie wordt het vanaf een uur of twee rustiger. Parkeren bij de fabriek kan maar beperkt en de terreinen sluiten na 17.00 uur, dus kom op de fiets, neem bus 8 naar halte Atoomweg en loop over de Bietenbrug, of parkeer op P+R Hoogkerk en pak de gratis pendelbus. Honden zijn welkom, aangelijnd.' },
-        url: 'https://www.zweedsekerstmarkt.nl/'
+        url: 'https://www.zweedsekerstmarkt.nl/',
+        // De Suiker Events, Suikerlaan 10: OpenStreetMap's events-venue node
+        // (53.21023, 6.53761) and the Visit Groningen listing's geo (53.210544,
+        // 6.537795) agree to within ~40m, so the centre sits between them. The
+        // walk-in route the organiser describes, from Energieweg 9 over the
+        // Bietenbrug, starts ~200m north; 400m covers it and the factory with
+        // margin for a weak fix indoors, since the point is not yet tapped on site.
+        // It also reaches the new Suikerzijde homes nearby, which is acceptable:
+        // the badge was never proof.
+        checkIn: { coords: [53.2104, 6.5377], radius: 400 },
+        badge: {
+            icon: '🐎',
+            title: { en: 'God Jul, Groningen', nl: 'God Jul, Groningen' },
+            desc: {
+                en: 'Checked in at the Swedish Christmas market in the old sugar factory!',
+                nl: 'Ingecheckt op de Zweedse Kerstmarkt in de Oude Suikerfabriek!'
+            }
+        }
     },
     {
         id: 'kerstmarkt-tolbert-2026',
