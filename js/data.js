@@ -1451,17 +1451,20 @@ const EVENTS = [
         id: 'kerstmarkt-winterfestival-scheemda-2026',
         date: '2026-12-19',
         endDate: '2026-12-20',
-        // UNVERIFIED against an organiser page: none was found (the organisers,
-        // the makers of the Suikermarkt, have no site that loads). Dates, hours
-        // and the free parking are from the Visit Groningen listing (read 2
-        // December 2026), whose eventSchedule gives 10:00 - 18:00 on both days,
-        // and the dates match Visit Groningen's own 2 December 2026 post.
+        // Per the organiser's own site, suikermarkten.nl (read 3 December 2026):
+        // "Kerstmarkt 19&20 december (De Toekomst Scheemda)", 10:00 - 18:00,
+        // tickets at the door, free parking, Fabriek De Toekomst,
+        // Scheemdermeersterweg 37. The organiser's press release in Westerwolde
+        // Actueel (1 December 2026) gives the same dates, hours and address.
+        // Visit Groningen's listing says Toekomstkade 1; the organiser's address
+        // is used. The site's entry price line is ambiguous for children and may
+        // be the summer market's, so no price is stated.
         startTime: '10:00',
         endTime: '18:00',
         title: { en: 'Christmas market & Winter Festival in Scheemda', nl: 'Kerstmarkt Winterfestival Scheemda' },
-        location: { en: 'Strokartonfabriek De Toekomst, Toekomstkade 1, Scheemda', nl: 'Strokartonfabriek De Toekomst, Toekomstkade 1, Scheemda' },
-        tip: { en: 'The people behind the Suikermarkt put on a winter edition in De Toekomst, the old strawboard factory in Scheemda, which fills up with lights and market stalls for a weekend. Browse for candles, soap, chocolate, winter accessories, cards and wine, warm up with glühwein in the brown café or on the stove benches, and eat from the food trucks, from BBQ and bratwurst to wraps and poffertjes. Visit Groningen lists it as open 10:00 to 18:00 on both days, and parking is free. Scheemda is in Oldambt, east of the city, with its own station on the train line to Winschoten.', nl: 'De makers van de Suikermarkt organiseren een winterse editie in De Toekomst, de oude strokartonfabriek in Scheemda, die een weekend lang vol lichtjes en marktkramen staat. Struin langs kramen met kaarsen, zeep, chocolade, winterse accessoires, kaartjes en wijn, warm op met glühwein in het bruine café of op de kachelbanken, en eet iets bij de foodtrucks, van BBQ en bratwurst tot wraps en poffertjes. Volgens Visit Groningen is de markt beide dagen open van 10.00 tot 18.00 uur, en parkeren is gratis. Scheemda ligt in Oldambt, ten oosten van de stad, en heeft een eigen station aan de spoorlijn naar Winschoten.' },
-        url: 'https://www.visitgroningen.nl/nl/doen/uitgaan/3498248906/kerstmarkt-winterfestival'
+        location: { en: 'Fabriek De Toekomst, Scheemdermeersterweg 37, Scheemda', nl: 'Fabriek De Toekomst, Scheemdermeersterweg 37, Scheemda' },
+        tip: { en: 'The people behind the Suikermarkt put on a winter edition in De Toekomst, the old strawboard factory in Scheemda, which fills up with lights and market stalls for a weekend, indoors and out of the wind and rain. Browse for candles, jewellery, chocolate, Christmas jumpers, woollen socks, baubles and more, warm up with glühwein in the brown café or on the stove benches, and eat from the food trucks, from BBQ and bratwurst to wraps and poffertjes. It is open 10:00 to 18:00 on both days, tickets are sold at the door, and parking is free. Scheemda is in Oldambt, east of the city, and the factory sits right by the A7.', nl: 'De makers van de Suikermarkt organiseren een winterse editie in De Toekomst, de oude strokartonfabriek in Scheemda, die een weekend lang vol lichtjes en marktkramen staat, binnen en beschermd tegen wind en regen. Struin langs kramen met kaarsen, sieraden, chocolade, kersttruien, wollen sokken, kerstballen en nog veel meer, warm op met glühwein in het bruine café of op de kachelbanken, en eet iets bij de foodtrucks, van BBQ en bratwurst tot wraps en poffertjes. De markt is beide dagen open van 10.00 tot 18.00 uur, kaarten koop je aan de deur en parkeren is gratis. Scheemda ligt in Oldambt, ten oosten van de stad, en de fabriek ligt direct aan de A7.' },
+        url: 'https://www.suikermarkten.nl/'
     },
     {
         id: 'winterkerstfair-veendam-2026',
