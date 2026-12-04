@@ -659,6 +659,8 @@ const EVENTS = [
     },
     {
         id: 'winterstad-2026',
+        // Its own page promises "tal van activiteiten voor kinderen" (winterstadgroningen.nl, read 4 December 2026).
+        kidFriendly: true,
         date: '2026-11-27',
         endDate: '2027-01-03',
         title: { en: 'Winterstad Groningen', nl: 'Winterstad Groningen' },
@@ -1373,6 +1375,7 @@ const EVENTS = [
     // and street theatre are from the same organiser page.
     {
         id: 'kerstmarkt-bourtange-2026-12-05',
+        kidFriendly: true,
         date: '2026-12-05',
         endDate: '2026-12-06',
         hours: {
@@ -1386,6 +1389,7 @@ const EVENTS = [
     },
     {
         id: 'kerstmarkt-bourtange-2026-12-12',
+        kidFriendly: true,
         date: '2026-12-12',
         endDate: '2026-12-13',
         hours: {
@@ -1399,6 +1403,7 @@ const EVENTS = [
     },
     {
         id: 'kerstmarkt-bourtange-2026-12-19',
+        kidFriendly: true,
         date: '2026-12-19',
         endDate: '2026-12-20',
         hours: {
