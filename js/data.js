@@ -1497,6 +1497,106 @@ const EVENTS = [
         location: { en: 'Town centre and Veenlustplein, Veendam', nl: 'Centrum en Veenlustplein, Veendam' },
         tip: { en: 'Veendam\'s town centre turns into a winter fair for a weekend, together with its Dickens festival: more than fifty characters from Dickens\'s stories in costume, horse-drawn carriages, an ice rink, and winter market stalls all through the centre. The opening hours have not been published yet, so check Centrum Veendam\'s socials before you set off. Veendam is south-east of the city, past Hoogezand.', nl: 'Het centrum van Veendam verandert een weekend lang in een winterse fair, samen met het Dickens Festival: ruim vijftig Dickensfiguren in kostuum, koetsjes, een kunstijsbaan en winterse kramen door het hele centrum. De openingstijden zijn nog niet bekend, dus kijk even op de socials van Centrum Veendam voordat je gaat. Veendam ligt ten zuidoosten van de stad, voorbij Hoogezand.' },
         url: 'https://www.visitgroningen.nl/nl/doen/uitgaan/3829469500/wintermarkt-dickens-festival'
+    },
+    // Night of the DinoLights: three separate pairs of evenings, so one entry per
+    // pair (a single 11 - 28 December span would show it as open on the days in
+    // between). Per dinoparklandgoedtenaxx.nl/night-of-the-dinolights (read
+    // 4 December 2026): 11, 12, 19, 20, 27 and 28 December 2026, 17:00 - 22:00,
+    // light trail through the park and the Dinobos, food square, children aged 0
+    // and 1 free, free parking. No ticket price is published on that page (sales
+    // run through parktickets.dinoparklandgoedtenaxx.nl), so none is stated. Not
+    // marked kidFriendly: the page pitches it as an evening out for everyone
+    // rather than as an activity aimed at children.
+    {
+        id: 'night-of-the-dinolights-2026-12-11',
+        date: '2026-12-11',
+        endDate: '2026-12-12',
+        startTime: '17:00',
+        endTime: '22:00',
+        title: { en: 'Night of the DinoLights', nl: 'Night of the DinoLights' },
+        location: { en: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde', nl: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde' },
+        tip: { en: 'After dark the dinosaur park in Wedde lights up: a walking trail through the park and the Dinobos past illuminated trees, light installations and life-size dinosaurs that look very different at night. There is a food square with hot drinks and snacks before and after the walk. Open 17:00 to 22:00; children aged 0 and 1 go free and parking is free, and tickets are sold online. Wedde is in Westerwolde, in the south-east of the province. This is the first of three pairs of evenings.', nl: 'Als het donker wordt, gaat het dinopark in Wedde aan: een wandelroute door het park en het Dinobos langs verlichte bomen, lichtobjecten en levensgrote dinosaurussen die er \'s avonds heel anders uitzien. Voor en na de wandeling is er een foodplein met warme drankjes en hapjes. Open van 17.00 tot 22.00 uur; kinderen van 0 en 1 jaar zijn gratis, parkeren ook, en kaarten koop je online. Wedde ligt in Westerwolde, in het zuidoosten van de provincie. Dit is de eerste van drie avondenparen.' },
+        url: 'https://www.dinoparklandgoedtenaxx.nl/night-of-the-dinolights'
+    },
+    {
+        id: 'night-of-the-dinolights-2026-12-19',
+        date: '2026-12-19',
+        endDate: '2026-12-20',
+        startTime: '17:00',
+        endTime: '22:00',
+        title: { en: 'Night of the DinoLights', nl: 'Night of the DinoLights' },
+        location: { en: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde', nl: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde' },
+        tip: { en: 'After dark the dinosaur park in Wedde lights up: a walking trail through the park and the Dinobos past illuminated trees, light installations and life-size dinosaurs that look very different at night. There is a food square with hot drinks and snacks before and after the walk. Open 17:00 to 22:00; children aged 0 and 1 go free and parking is free, and tickets are sold online. Wedde is in Westerwolde, in the south-east of the province. This is the second of three pairs of evenings.', nl: 'Als het donker wordt, gaat het dinopark in Wedde aan: een wandelroute door het park en het Dinobos langs verlichte bomen, lichtobjecten en levensgrote dinosaurussen die er \'s avonds heel anders uitzien. Voor en na de wandeling is er een foodplein met warme drankjes en hapjes. Open van 17.00 tot 22.00 uur; kinderen van 0 en 1 jaar zijn gratis, parkeren ook, en kaarten koop je online. Wedde ligt in Westerwolde, in het zuidoosten van de provincie. Dit is de tweede van drie avondenparen.' },
+        url: 'https://www.dinoparklandgoedtenaxx.nl/night-of-the-dinolights'
+    },
+    {
+        id: 'night-of-the-dinolights-2026-12-27',
+        date: '2026-12-27',
+        endDate: '2026-12-28',
+        startTime: '17:00',
+        endTime: '22:00',
+        title: { en: 'Night of the DinoLights', nl: 'Night of the DinoLights' },
+        location: { en: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde', nl: 'Dinopark & Landgoed Tenaxx, Borgesiusweg 1, Wedde' },
+        tip: { en: 'After dark the dinosaur park in Wedde lights up: a walking trail through the park and the Dinobos past illuminated trees, light installations and life-size dinosaurs that look very different at night. There is a food square with hot drinks and snacks before and after the walk. Open 17:00 to 22:00; children aged 0 and 1 go free and parking is free, and tickets are sold online. Wedde is in Westerwolde, in the south-east of the province. This is the last of three pairs of evenings, in the Christmas holidays.', nl: 'Als het donker wordt, gaat het dinopark in Wedde aan: een wandelroute door het park en het Dinobos langs verlichte bomen, lichtobjecten en levensgrote dinosaurussen die er \'s avonds heel anders uitzien. Voor en na de wandeling is er een foodplein met warme drankjes en hapjes. Open van 17.00 tot 22.00 uur; kinderen van 0 en 1 jaar zijn gratis, parkeren ook, en kaarten koop je online. Wedde ligt in Westerwolde, in het zuidoosten van de provincie. Dit is het laatste van drie avondenparen, in de kerstvakantie.' },
+        url: 'https://www.dinoparklandgoedtenaxx.nl/night-of-the-dinolights'
+    },
+    {
+        id: 'winterwelvaart-slochteren-2026',
+        date: '2026-12-12',
+        endDate: '2026-12-13',
+        // Per winterwelvaart.nl/regio and /over-ons (read 4 December 2026): the
+        // first WinterWelVaart in Slochteren, Saturday 12 and Sunday 13 December,
+        // in the harbour by the Fraeylemaborg, "creatieve activiteiten voor
+        // kinderen", and "het gratis evenement". No opening hours are published,
+        // so none are set.
+        kidFriendly: true,
+        free: true,
+        title: { en: 'WinterWelVaart Slochteren', nl: 'WinterWelVaart Slochteren' },
+        location: { en: 'Harbour by the Fraeylemaborg, Slochteren', nl: 'Haven bij de Fraeylemaborg, Slochteren' },
+        tip: { en: 'For the first time, WinterWelVaart also moors in Slochteren, the same weekend as the city edition. Lit-up ships in the harbour by the Fraeylemaborg carry music, poetry, art and heritage from Midden-Groningen, plus creative activities for children. Free. The new footbridge links the harbour to the estate, so it pairs well with Mirakel, the light trail in the Fraeylemaborg park. No opening hours have been published yet, so check winterwelvaart.nl before you go.', nl: 'Voor het eerst meert WinterWelVaart ook aan in Slochteren, hetzelfde weekend als de editie in Stad. Op verlichte schepen in de haven bij de Fraeylemaborg vind je muziek, poëzie, kunst en erfgoed uit Midden-Groningen, en creatieve activiteiten voor kinderen. Gratis. Via de nieuwe loopbrug sta je zo op het landgoed, dus het is goed te combineren met Mirakel, de lichtroute in het park van de Fraeylemaborg. De openingstijden zijn nog niet bekend, dus kijk even op winterwelvaart.nl voordat je gaat.' },
+        url: 'https://winterwelvaart.nl/regio'
+    },
+    {
+        id: 'alice-in-wonderland-spot-2026',
+        date: '2026-12-12',
+        // Per spotgroningen.nl/programma/alice-in-wonderland-8-2 (read 4 December
+        // 2026): De Toneelmakerij, SPOT/Stadsschouwburg, Turfsingel 86, doors
+        // 18:00, start 19:00, end 20:15, reserved seating, ages 8+, €22.50 /
+        // €19.00 / €16.50 (fourth and fifth tier sold out).
+        startTime: '19:00',
+        endTime: '20:15',
+        kidFriendly: true,
+        title: { en: 'Alice in Wonderland (8+) by De Toneelmakerij', nl: 'Alice in Wonderland (8+) door De Toneelmakerij' },
+        location: { en: 'SPOT/Stadsschouwburg, Turfsingel 86', nl: 'SPOT/Stadsschouwburg, Turfsingel 86' },
+        tip: { en: 'A modern youth-theatre take on Alice from De Toneelmakerij, funny and properly strange, for ages 8 and up, in the city\'s grand old theatre. Saturday evening, 19:00 to about 20:15, doors at 18:00. Tickets are €16.50 to €22.50 with reserved seats, and the cheapest tiers have already sold out.', nl: 'Een eigentijdse jeugdvoorstelling van De Toneelmakerij over Alice, grappig en heerlijk wonderlijk, vanaf 8 jaar, in de Stadsschouwburg. Zaterdagavond van 19.00 tot ongeveer 20.15 uur, deuren om 18.00 uur. Kaarten kosten €16,50 tot €22,50 met vaste plaatsen, en de goedkoopste rangen zijn al uitverkocht.' },
+        url: 'https://www.spotgroningen.nl/programma/alice-in-wonderland-8-2/'
+    },
+    {
+        id: 'alle-kinderen-stinken-spot-2026',
+        date: '2026-12-13',
+        // Per spotgroningen.nl/programma/alle-kinderen-stinken-6 (read 4 December
+        // 2026): SPOT/De Machinefabriek, Bloemstraat 38, start 14:30, free
+        // seating, ages 6+, €15. No end time is published.
+        startTime: '14:30',
+        kidFriendly: true,
+        title: { en: 'Alle kinderen stinken (6+)', nl: 'Alle kinderen stinken (6+)' },
+        location: { en: 'SPOT/De Machinefabriek, Bloemstraat 38', nl: 'SPOT/De Machinefabriek, Bloemstraat 38' },
+        tip: { en: 'A cheeky, interactive family show by Patrick Duijtshoff and Judith van den Berg, billed as "unscientific" and built on unfounded opinions about children, that still asks some real questions. In Dutch, for ages 6 and up. Sunday afternoon at 14:30, €15, unreserved seating, so arrive a little early.', nl: 'Een brutale, interactieve familievoorstelling van Patrick Duijtshoff en Judith van den Berg, "onwetenschappelijk" en gebaseerd op ongefundeerde meningen over kinderen, maar met echte vragen erin. Vanaf 6 jaar. Zondagmiddag om 14.30 uur, €15, vrije zitplaatsen, dus kom op tijd.' },
+        url: 'https://www.spotgroningen.nl/programma/alle-kinderen-stinken-6/'
+    },
+    {
+        id: 'my-first-festival-2026',
+        date: '2026-12-29',
+        // Per spotgroningen.nl/programma/my-first-festival-2-12-jaar (read
+        // 4 December 2026): SPOT/De Oosterpoort, Trompsingel 27, start 11:00,
+        // ages 2 - 12, €22.50, ages 2 - 18 €19.50, family ticket (5 people)
+        // €13.40 (per person). No end time is published.
+        startTime: '11:00',
+        kidFriendly: true,
+        title: { en: 'My First Festival (ages 2-12)', nl: 'My First Festival (2-12 jaar)' },
+        location: { en: 'SPOT/De Oosterpoort, Trompsingel 27', nl: 'SPOT/De Oosterpoort, Trompsingel 27' },
+        tip: { en: 'For one day in the Christmas holidays De Oosterpoort becomes a festival just for children aged 2 to 12 and their grown-ups, with performances, workshops and things to make and dance to all through the halls and foyers. It starts at 11:00. Tickets are €22.50, €19.50 for ages 2 to 18, or a family ticket for five; it tends to sell out.', nl: 'Eén dag in de kerstvakantie wordt De Oosterpoort een festival speciaal voor kinderen van 2 tot 12 jaar en hun (groot)ouders, met optredens, workshops en dingen om te maken en op te dansen in alle zalen en foyers. Het begint om 11.00 uur. Kaarten kosten €22,50, €19,50 voor 2 tot 18 jaar, of neem een gezinsticket voor vijf; vol is vol.' },
+        url: 'https://www.spotgroningen.nl/programma/my-first-festival-2-12-jaar/'
     }
 ];
 
