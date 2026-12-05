@@ -1373,6 +1373,10 @@ const EVENTS = [
     // Saturdays too; the organiser's longer Saturday hours are used here.
     // The tips' lights, lit trees on the ramparts, nearly 100 stalls, choirs
     // and street theatre are from the same organiser page.
+    // kidFriendly is the repo owner's call (PR #300, 4 December 2026), from taking
+    // their own children the year before. The organiser page only says it is for
+    // "gezinnen" and lets under-6s in free, so a refresh run should not remove the
+    // flag for lack of a kids-specific line on that page.
     {
         id: 'kerstmarkt-bourtange-2026-12-05',
         kidFriendly: true,
