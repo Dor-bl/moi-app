@@ -493,6 +493,18 @@ const BUCKET_LIST = [
         category: { en: 'Food & Drink', nl: 'Eten & Drinken' },
         title: { en: 'Eat kniepertjes and spekdikken at New Year', nl: 'Eet kniepertjes en spekdikken met Oud en Nieuw' },
         tip: { en: "The rest of the country does oliebollen on New Year's Eve; in Groningen the tin on the table is full of kniepertjes, paper-thin wafers baked in a special iron, often rolled up into nieuwjaarsrolletjes and filled with whipped cream. Most of the ones in the supermarket come from the Vegter factory in Hoogezand, but if a colleague or neighbour offers you a homemade one, take two. Then ask about spekdikken: a thicker, savoury version with a slice of metworst or bacon baked right into the batter, eaten warm around the jaarwisseling. If someone has an old wafer iron, offer to help bake, because that is how you get invited back next year.", nl: "In de rest van het land zijn het oliebollen met Oud en Nieuw, maar in Groningen staat er een trommel kniepertjes op tafel: flinterdunne wafeltjes uit een speciaal ijzer, vaak opgerold tot nieuwjaarsrolletjes en gevuld met slagroom. De meeste uit de supermarkt komen van Vegter in Hoogezand, maar biedt een collega of buurvrouw je een zelfgebakken exemplaar aan, neem er dan twee. Vraag daarna naar spekdikken: de dikkere, hartige variant met een plakje metworst of spek in het beslag meegebakken, warm gegeten rond de jaarwisseling. Heeft iemand nog een oud wafelijzer, bied dan aan om mee te bakken, want zo word je volgend jaar weer uitgenodigd." }
+    },
+    {
+        id: '60',
+        // An online course has no venue of its own. This reuses the University
+        // of Groningen pin from item '21', since the course is published by the
+        // university together with the Centrum Groninger Taal & Cultuur.
+        coords: [53.2192, 6.5630],
+        category: { en: 'Daily Life', nl: 'Dagelijks Leven' },
+        title: { en: 'Learn some Gronings with the free online course Moi! Welkom in Grunnen', nl: 'Leer een beetje Gronings met de gratis online cursus Moi! Welkom in Grunnen' },
+        tip: { en: "Standard Dutch gets you through the supermarket, but sooner or later a neighbour, a farmer at the market or your colleague's grandmother switches to Gronings, and you are lost again. The University of Groningen and the Centrum Groninger Taal & Cultuur made a free online course for exactly that moment: about four weeks at your own pace, told as a romantic comedy in which Enno and Iefke road-trip through the province, past places like the terp of Ezinge and Bourtange. It is the natural next step after the Introduction to Dutch course, and nobody expects you to speak it fluently. Saying 'Moi, hou gaait?' instead of 'Hoi, hoe gaat het?' is enough to make someone's day.", nl: "Met gewoon Nederlands kom je de supermarkt wel door, maar vroeg of laat schakelt een buurman, een boer op de markt of de oma van een collega over op Gronings, en dan sta je weer met je mond vol tanden. De Rijksuniversiteit en het Centrum Groninger Taal & Cultuur maakten precies daarvoor een gratis online cursus: zo'n vier weken in je eigen tempo, verteld als romantische komedie waarin Enno en Iefke een roadtrip door de provincie maken, langs plekken als de wierde van Ezinge en Bourtange. Het is de logische volgende stap na de cursus Introduction to Dutch, en niemand verwacht dat je het vloeiend spreekt. 'Moi, hou gaait?' in plaats van 'Hoi, hoe gaat het?' is genoeg om iemands dag goed te maken." },
+        url: 'https://www.rug.nl/society-business/knowledge-and-learning/mooc/courses/2025/cursus-gronings',
+        urlLabel: { en: 'Moi! Welkom in Grunnen Course 🗣️', nl: 'Cursus Moi! Welkom in Grunnen 🗣️' }
     }
 ];
 
