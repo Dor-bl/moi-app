@@ -165,7 +165,8 @@ const BUCKET_LIST = [
         category: { en: 'Daily Life', nl: 'Dagelijks Leven' },
         title: { en: 'Enroll in the free "Introduction to Dutch" course', nl: 'Volg de gratis online cursus "Introduction to Dutch"' },
         tip: { en: 'A popular free online course by the University of Groningen to learn basic Dutch.', nl: 'Een populaire gratis online cursus van de Rijksuniversiteit Groningen om de basis van de Nederlandse taal te leren.' },
-        url: 'https://www.futurelearn.com/courses/dutch'
+        url: 'https://www.futurelearn.com/courses/dutch',
+        urlLabel: { en: 'Free Dutch Course (UG) 🎓', nl: 'Gratis Cursus Nederlands (RUG) 🎓' }
     },
     {
         id: '22',
@@ -1677,7 +1678,7 @@ const UI_TRANSLATIONS = {
         wordSettingShow: 'Show',
         wordSettingHide: 'Hide',
         wordNudge: 'Sign in to keep your bucket list progress and memories on every device.',
-        courseLink: 'Free Dutch Course (UG) 🎓',
+        itemLinkFallback: 'Official website',
         signIn: 'Sign In',
         signOut: 'Sign Out',
         authErrorNotice: 'Sign-in notice:',
@@ -1825,7 +1826,7 @@ const UI_TRANSLATIONS = {
         wordSettingShow: 'Tonen',
         wordSettingHide: 'Verbergen',
         wordNudge: 'Log in om je bucketlist-voortgang en herinneringen op al je apparaten te bewaren.',
-        courseLink: 'Gratis Cursus Nederlands (RUG) 🎓',
+        itemLinkFallback: 'Officiële website',
         signIn: 'Inloggen',
         signOut: 'Uitloggen',
         authErrorNotice: 'Melding bij inloggen:',
