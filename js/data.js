@@ -1590,12 +1590,12 @@ const EVENTS = [
         // Per spotgroningen.nl/programma/my-first-festival-2-12-jaar (read
         // 4 December 2026): SPOT/De Oosterpoort, Trompsingel 27, start 11:00,
         // ages 2 - 12, €22.50, ages 2 - 18 €19.50, family ticket (5 people)
-        // €13.40 (per person). No end time is published.
+        // €13.40 (per person, €67 for the five). No end time is published.
         startTime: '11:00',
         kidFriendly: true,
         title: { en: 'My First Festival (ages 2-12)', nl: 'My First Festival (2-12 jaar)' },
         location: { en: 'SPOT/De Oosterpoort, Trompsingel 27', nl: 'SPOT/De Oosterpoort, Trompsingel 27' },
-        tip: { en: 'For one day in the Christmas holidays De Oosterpoort becomes a festival just for children aged 2 to 12 and their grown-ups, with performances, workshops and things to make and dance to all through the halls and foyers. It starts at 11:00. Tickets are €22.50, €19.50 for ages 2 to 18, or a family ticket for five; it tends to sell out.', nl: 'Eén dag in de kerstvakantie wordt De Oosterpoort een festival speciaal voor kinderen van 2 tot 12 jaar en hun (groot)ouders, met optredens, workshops en dingen om te maken en op te dansen in alle zalen en foyers. Het begint om 11.00 uur. Kaarten kosten €22,50, €19,50 voor 2 tot 18 jaar, of neem een gezinsticket voor vijf; vol is vol.' },
+        tip: { en: 'For one day in the Christmas holidays De Oosterpoort becomes a festival just for children aged 2 to 12 and their grown-ups, with live acts, activities and dancing along with their favourite artists. It starts at 11:00. Tickets are €22.50, €19.50 for ages 2 to 18, or €67 for a family ticket for five.', nl: 'Eén dag in de kerstvakantie wordt De Oosterpoort een festival speciaal voor kinderen van 2 tot 12 jaar en hun (groot)ouders, met optredens, leuke activiteiten en dansen met je favoriete artiesten. Het begint om 11.00 uur. Kaarten kosten €22,50, €19,50 voor 2 tot 18 jaar, of €67 voor een gezinsticket voor vijf.' },
         url: 'https://www.spotgroningen.nl/programma/my-first-festival-2-12-jaar/'
     }
 ];
