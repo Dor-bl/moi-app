@@ -1341,12 +1341,16 @@ const EVENTS = [
         // which lists opening hours per day; the dates (14 - 27 December, The
         // Gym's Chris Hessels organising, curling competition 14 - 18 Dec,
         // disco skating on the 18th) also match the Groninger Ondernemers
-        // Courant's report. The Visit Groningen listing's flat "13:00 - 21:00
-        // daily" was wrong and is not used. The covered rink, the €6 including
-        // skates and the free entry to the square are still only on the Visit
-        // Groningen listing; the organiser publishes only on Instagram
-        // (instagram.com/schaatshuisplein). Most days are 13:00 - 20:00;
-        // `hours` carries the rest.
+        // Courant's report. The organiser's own "Schaatshuisplein 2026
+        // Agenda" on instagram.com/schaatshuisplein (owner's screenshot, 6
+        // December 2026) confirms 14 - 27 December, the curling competition
+        // 14 - 18 Dec, disco skating on the 18th, a kids' Christmas film on
+        // the 24th and "1ste en 2de kerstdag gewoon open"; it gives no hours.
+        // The Visit Groningen listing's flat "13:00 - 21:00 daily" disagrees
+        // with WinterGoud's per-day hours and is not used. The covered rink,
+        // the €6 including skates and the free entry to the square come from
+        // the Visit Groningen listing. Most days are 13:00 - 20:00; `hours`
+        // carries the rest.
         startTime: '13:00',
         endTime: '20:00',
         hours: {
@@ -1363,7 +1367,7 @@ const EVENTS = [
         free: true,
         title: { en: 'Schaatshuisplein: covered ice rink in Haren', nl: 'Het Schaatshuisplein' },
         location: { en: 'Raadhuisplein, Haren', nl: 'Raadhuisplein, Haren' },
-        tip: { en: 'Over the Christmas fortnight, Haren\'s Raadhuisplein becomes a winter square with a small ice rink, and it is all covered, so rain and wind do not spoil it. Skating costs €6 including skate hire (bring gloves), and there are three curling lanes if you want to challenge friends or colleagues; a curling competition runs from the 14th to the 18th, and the 18th is a disco-skating night. Walking onto the square is free: there is an après-ski area with bars and warm drinks, and a little cinema showing children\'s films. Hours change by the day: evenings only (18:00 to 21:30) on the 14th, 15th and 17th, from 14:00 on the 16th and 18th, mostly 13:00 to 20:00 after that, and shorter over Christmas, so check the WinterGoud page before you go.', nl: 'Rond de kerst wordt het Raadhuisplein in Haren twee weken lang een winterplein met een ijsbaantje, helemaal overdekt, dus regen en wind maken niet uit. Schaatsen kost €6 inclusief huurschaatsen (handschoenen niet vergeten), en op drie curlingbanen daag je vrienden of collega\'s uit; van 14 tot en met 18 december is er een curlingcompetitie en op de 18e discoschaatsen. Het plein op lopen is gratis: er is een après-skiplein met barretjes en warme drankjes, en een minibios met kinderfilms. De openingstijden wisselen per dag: op 14, 15 en 17 december alleen \'s avonds (18.00 tot 21.30 uur), op 16 en 18 december vanaf 14.00 uur, daarna meestal van 13.00 tot 20.00 uur en korter rond kerst, dus kijk voor je gaat even op de WinterGoud-pagina.' },
+        tip: { en: 'Over the Christmas fortnight, Haren\'s Raadhuisplein becomes a winter square with a small ice rink, and it is all covered, so rain and wind do not spoil it. Skating costs €6 including skate hire (bring gloves), and there are three curling lanes if you want to challenge friends or colleagues; a curling competition runs from the 14th to the 18th, and the 18th is a disco-skating night. Walking onto the square is free: there is an après-ski area with bars and warm drinks, and a little cinema showing children\'s films, with a Christmas film for kids on the 24th. It stays open on Christmas Day and Boxing Day. Hours change by the day: evenings only (18:00 to 21:30) on the 14th, 15th and 17th, from 14:00 on the 16th and 18th, mostly 13:00 to 20:00 after that, and shorter over Christmas, so check the WinterGoud page before you go.', nl: 'Rond de kerst wordt het Raadhuisplein in Haren twee weken lang een winterplein met een ijsbaantje, helemaal overdekt, dus regen en wind maken niet uit. Schaatsen kost €6 inclusief huurschaatsen (handschoenen niet vergeten), en op drie curlingbanen daag je vrienden of collega\'s uit; van 14 tot en met 18 december is er een curlingcompetitie en op de 18e discoschaatsen. Het plein op lopen is gratis: er is een après-skiplein met barretjes en warme drankjes, en een minibios met kinderfilms, op 24 december met een kerstfilm voor kinderen. Op eerste en tweede kerstdag is het gewoon open. De openingstijden wisselen per dag: op 14, 15 en 17 december alleen \'s avonds (18.00 tot 21.30 uur), op 16 en 18 december vanaf 14.00 uur, daarna meestal van 13.00 tot 20.00 uur en korter rond kerst, dus kijk voor je gaat even op de WinterGoud-pagina.' },
         url: 'https://wintergoud.nl/programma/schaatshuisplein'
     },
     {
