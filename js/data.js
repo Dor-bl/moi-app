@@ -1371,6 +1371,25 @@ const EVENTS = [
         url: 'https://wintergoud.nl/programma/schaatshuisplein'
     },
     {
+        id: 'kidsfeest-kersttruibingo-haren-2026',
+        date: '2026-12-12',
+        // The organiser's "Schaatshuisplein 2026 Agenda" on
+        // instagram.com/schaatshuisplein (owner's screenshot, 6 December 2026)
+        // lists "Het Grootste Kidssneeuwfeest van Haren" and "De Foutste
+        // Kersttrui Bingo van Haren", both on 12 December. RTV Noord's
+        // WinterGoud overview (read 6 December 2026) and the WinterGoud
+        // programme run them as one evening on the Raadhuisplein, 19:00 -
+        // 21:00, with skating, bingo, a snow cannon, a DJ and popcorn. No price
+        // is published, so `free` is left unset.
+        startTime: '19:00',
+        endTime: '21:00',
+        kidFriendly: true,
+        title: { en: 'Kids\' snow party and ugly Christmas jumper bingo, Haren', nl: 'Grootste Kidssneeuwfeest en Foutste Kersttrui Bingo van Haren' },
+        location: { en: 'Raadhuisplein, Haren', nl: 'Raadhuisplein, Haren' },
+        tip: { en: 'Two days before the Schaatshuisplein opens properly, the Raadhuisplein in Haren throws a winter evening for families: a snow cannon, a DJ, popcorn and skating for the kids, and bingo for the grown-ups, who are expected to turn up in their ugliest Christmas jumper. It runs from 19:00 to 21:00. Check the Schaatshuisplein Instagram for the latest details before you go.', nl: 'Twee dagen voordat het Schaatshuisplein echt opengaat, is het Raadhuisplein in Haren een avond lang een winterfeest voor gezinnen: een sneeuwkanon, een dj, popcorn en schaatsen voor de kinderen, en bingo voor de volwassenen, die in hun foutste kersttrui komen. Het duurt van 19.00 tot 21.00 uur. Kijk voor je gaat even op de Instagram van het Schaatshuisplein voor het laatste nieuws.' },
+        url: 'https://www.instagram.com/schaatshuisplein/'
+    },
+    {
         id: 'hortus-plantenmarkt-2027',
         date: '2027-05-02',
         // Per www.hortusharen.nl/agenda/plantenmarkt-hortus-botanicus-haren
