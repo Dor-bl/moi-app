@@ -1812,7 +1812,7 @@ function openDetailModal(item, { fromSurprise = false } = {}) {
 
     const modalLinkContainer = document.getElementById('modalLinkContainer');
     if (item.url) {
-        const linkText = item.urlLabel ? item.urlLabel[currentLang] : (t.courseLink || 'Official Link ↗');
+        const linkText = item.urlLabel ? item.urlLabel[currentLang] : t.itemLinkFallback;
         const linkEl = document.createElement('a');
         linkEl.href = item.url;
         linkEl.target = '_blank';
