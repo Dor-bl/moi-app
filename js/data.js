@@ -1143,13 +1143,17 @@ const EVENTS = [
         url: 'https://rsvp.withgoogle.com/events/google-family-stem-day_2b81c7'
     },
     {
-        id: 'spooktocht-zeerijp-2026',
-        date: '2026-11-13',
-        endDate: '2026-11-14',
+        id: 'spooktocht-zeerijp-2027',
+        date: '2027-11-12',
+        endDate: '2027-11-13',
+        // Per www.spooktochtzeerijp.nl (home and /informatie, read 2 December
+        // 2026): "De Spooktochten van Zeerijp worden in 2027 georganiseerd op
+        // 12 en 13 november." No 2027 prices or start slots published yet, so
+        // the tip does not repeat the 2026 ones. Replaces spooktocht-zeerijp-2026.
         title: { en: 'Ghost walks in Zeerijp (Spooktocht Zeerijp)', nl: 'Spooktocht Zeerijp' },
         location: { en: 'Zeerijp village hall (Dorpshuis), Borgweg 9', nl: 'Dorpshuis Zeerijp, Borgweg 9' },
-        tip: { en: 'The ghost walks of Zeerijp have grown into an institution in the north, with more than 1,100 people from far and wide taking part. You walk an evening route through and around the village in groups of about ten that are put together for you, with actors along the way to give you a fright. They have been fully booked for years in a row, so if you want in, sign up through the form on the organisers\' website as soon as you can, or join as a volunteer, which is also possible. You choose a start slot when you sign up. Tickets are €12.50 (€10 up to age 12), paid at the village hall when you arrive, and you should be there 15 minutes before your start. Everyone must be 12 or older, or come with someone aged 18 or over.', nl: 'De spooktochten van Zeerijp zijn een begrip geworden in het noorden, met ruim 1100 deelnemers die van heinde en verre komen. Je loopt in de avond in vooraf ingedeelde groepen van ongeveer tien personen een route door en rond het dorp, met onderweg acts die zorgen voor spanning en schrikeffecten. Ze zijn al jaren op rij volgeboekt, dus wil je erbij zijn, meld je dan zo snel mogelijk aan via het inschrijfformulier op de website van de organisatie. Meedoen als vrijwilliger kan ook. Je kiest bij het inschrijven een starttijd. Een kaartje kost €12,50 (€10 t/m 12 jaar), te betalen bij binnenkomst in het dorpshuis, en je moet er 15 minuten voor je start zijn. Deelnemers zijn 12 jaar of ouder, of komen met iemand van 18 jaar of ouder.' },
-        url: 'https://spooktochtzeerijp.nl/'
+        tip: { en: 'The ghost walks of Zeerijp have grown into an institution in the north, with more than 1,100 people from far and wide taking part. You walk an evening route through and around the village in groups of about ten that are put together for you, with actors along the way to give you a fright. They have been fully booked for years in a row, so if you want in, sign up through the form on the organisers\' website as soon as it opens; first come, first served. Prices and start times for this edition are on the site once sign-up opens.', nl: 'De spooktochten van Zeerijp zijn een begrip geworden in het noorden, met ruim 1100 deelnemers die van heinde en verre komen. Je loopt in de avond in vooraf ingedeelde groepen van ongeveer tien personen een route door en rond het dorp, met onderweg acts die zorgen voor spanning en schrikeffecten. Ze zijn al jaren op rij volgeboekt, dus wil je erbij zijn, schrijf je dan in via het formulier op de site van de organisatie zodra dat kan: wie het eerst komt, het eerst maalt. Prijzen en starttijden voor deze editie staan op de site zodra de inschrijving open is.' },
+        url: 'https://www.spooktochtzeerijp.nl/'
     },
     {
         id: 'microscopiedag-hortus-haren-2026',
@@ -1210,23 +1214,15 @@ const EVENTS = [
         url: 'https://museumnachtwesterwolde.nl/'
     },
     {
-        id: 'jonge-harten-2026',
-        date: '2026-11-14',
-        endDate: '2026-11-21',
-        // Per jongeharten.nl: the Festivalhart (Bloemstraat 38) opens 15:00 daily
-        // and closes 01:00 on Friday and Saturday, 00:00 the other days; 23:59
-        // keeps each day's last minute inside the same day, as for Winterstad.
-        // The programme starts earlier on two days (a 14:30 showing on the 14th,
-        // a 14:00 talk on the 21st), which `hours` carries for those days.
-        startTime: '15:00',
-        endTime: '23:59',
-        hours: {
-            '2026-11-14': ['14:30', '23:59'],
-            '2026-11-21': ['14:00', '23:59']
-        },
+        id: 'jonge-harten-2027',
+        date: '2027-11-20',
+        endDate: '2027-11-27',
+        // Per www.jongeharten.nl (home, read 2 December 2026): "20 - 27 nov
+        // 2027". No programme, venues or hours published yet, so no
+        // startTime/endTime. Replaces jonge-harten-2026.
         title: { en: 'Jonge Harten Festival (theatre for young people)', nl: 'Jonge Harten Festival' },
-        location: { en: 'Festival heart at Bloemstraat 38; shows at the Stadsschouwburg, Grand Theatre, De Kunstwerf and Studio X', nl: 'Festivalhart aan de Bloemstraat 38; voorstellingen in de Stadsschouwburg, het Grand Theatre, De Kunstwerf en Studio X' },
-        tip: { en: 'Eight days of theatre, performance, dance and workshops made for and often by young people, one of the festivals Groningen is known for in the Dutch theatre world. The idea is that theatre makers, not politicians or multinationals, set the agenda for the future, and that you cannot shape a future without the people who will live in it; this year\'s theme is "Practice the Possible". The festival heart at Bloemstraat 38 is free to walk into and open from 15:00 every day, until 01:00 on Friday and Saturday and midnight otherwise, with live music, a daily live podcast, an opening party on the 14th and the box office (17:00 to 23:00). The shows themselves play at the Stadsschouwburg, the Grand Theatre, De Kunstwerf and Studio X and are ticketed, nearly all with a youth price up to age 29; under-29s can also buy a passe-partout for unlimited shows, and a second youth ticket is half price. The programme marks each show\'s language, so look for the ones that work without Dutch.', nl: 'Acht dagen theater, performance, dans en workshops voor en vaak door jongeren, een van de festivals waar Groningen in theaterland om bekendstaat. Het idee: op Jonge Harten bepalen theatermakers de agenda, niet politici of multinationals, en de toekomst vormgeven zonder jongeren kan niet; het thema van dit jaar is "Practice the Possible". Het Festivalhart aan de Bloemstraat 38 is gratis toegankelijk en elke dag open vanaf 15.00 uur, op vrijdag en zaterdag tot 01.00 uur en anders tot middernacht, met livemuziek, dagelijks een live-podcast, een openingsfeest op de 14e en de kassa (17.00 tot 23.00 uur). De voorstellingen zelf spelen in de Stadsschouwburg, het Grand Theatre, De Kunstwerf en Studio X en zijn met kaartje, bijna allemaal met een jongerenprijs t/m 29 jaar; wie jonger is dan 29 kan ook een passe-partout kopen voor onbeperkt voorstellingen, en het tweede jongerenkaartje is voor de helft. Het programma geeft per voorstelling de taal aan, dus zoek de voorstellingen die ook zonder Nederlands te volgen zijn.' },
+        location: { en: 'Venues across the city centre', nl: 'Diverse locaties in de binnenstad' },
+        tip: { en: 'Eight days of theatre, performance, dance and workshops made for and often by young people, one of the festivals Groningen is known for in the Dutch theatre world. The idea is that theatre makers, not politicians or multinationals, set the agenda for the future, and that you cannot shape a future without the people who will live in it. In past editions the festival heart was free to walk into, with music and talks, while the shows themselves were ticketed with youth prices. The programme and venues for this edition are announced on the festival site closer to the date.', nl: 'Acht dagen theater, performance, dans en workshops voor en vaak door jongeren, een van de festivals waar Groningen in de theaterwereld om bekendstaat. Het idee: theatermakers bepalen de agenda voor de toekomst, niet politici of multinationals, en die toekomst vormgeven kan niet zonder de mensen die erin gaan leven. Bij eerdere edities was het festivalhart vrij toegankelijk, met muziek en gesprekken, en had je voor de voorstellingen een kaartje nodig, met jongerenprijzen. Programma en locaties van deze editie verschijnen dichter bij de datum op de festivalsite.' },
         url: 'https://www.jongeharten.nl'
     },
     {
@@ -1334,17 +1330,93 @@ const EVENTS = [
     },
     {
         id: 'kerstmarkt-haren-2026',
-        date: '2026-12-19',
+        date: '2026-12-18',
         endDate: '2026-12-20',
-        // Per ervaarharen.nl/event/kerstmarkt-haren (read 21 November 2026):
-        // open 11:00 - 17:00 on both days. The municipal permit runs 17 - 20
-        // December because it includes the build-up days.
+        // Per ervaarharen.nl/event/kerstmarkt-haren (re-read 2 December 2026):
+        // Friday 18 to Sunday 20 December, Friday 16:00 - 20:00, Saturday and
+        // Sunday 11:00 - 17:00. On 21 November the page gave only the weekend;
+        // the Friday evening has since been added. The municipal permit runs
+        // 17 - 20 December because it includes the build-up day.
         startTime: '11:00',
         endTime: '17:00',
+        hours: {
+            '2026-12-18': ['16:00', '20:00']
+        },
         title: { en: 'Haren Christmas market', nl: 'Kerstmarkt Haren' },
         location: { en: 'Around the Dorpskerk, Rijksstraatweg, Haren', nl: 'Rondom de Dorpskerk, Rijksstraatweg, Haren' },
-        tip: { en: 'Haren\'s own Christmas market fills the square around the old village church for a weekend, with local shops and a handful of selected sellers offering gifts, festive fashion and good food. It is open 11:00 to 17:00 on both days. Sunday the 20th is also a shopping Sunday, so most of the shops in the village centre are open for last-minute presents. It is part of the WinterGoud programme, which makes it an easy pairing with the city\'s winter events. Haren is a short bike ride or bus ride south of the city.', nl: 'Haren heeft zijn eigen kerstmarkt, een weekend lang rond de oude dorpskerk, waar Harense ondernemers en een aantal speciaal geselecteerde verkopers cadeaus, feestmode en lekker eten aanbieden. De markt is beide dagen open van 11.00 tot 17.00 uur. Zondag 20 december is ook koopzondag, dus de meeste winkels in het centrum zijn open voor de laatste cadeaus. De markt hoort bij het WinterGoud-programma en is dus goed te combineren met de winterse evenementen in de stad. Haren ligt een kort fiets- of busritje ten zuiden van de stad.' },
+        tip: { en: 'Haren\'s own Christmas market fills the square around the old village church for three days, with local shops and a handful of selected sellers offering gifts, festive fashion and good food. It opens on Friday evening from 16:00 to 20:00, then 11:00 to 17:00 on Saturday and Sunday. Sunday the 20th is also a shopping Sunday, so most of the shops in the village centre are open for last-minute presents. It is part of the WinterGoud programme, which makes it an easy pairing with the city\'s winter events. Haren is a short bike ride or bus ride south of the city.', nl: 'Haren heeft zijn eigen kerstmarkt, drie dagen lang rond de oude dorpskerk, waar Harense ondernemers en een aantal speciaal geselecteerde verkopers cadeaus, feestmode en lekker eten aanbieden. De markt is vrijdagavond open van 16.00 tot 20.00 uur, en zaterdag en zondag van 11.00 tot 17.00 uur. Zondag 20 december is ook koopzondag, dus de meeste winkels in het centrum zijn open voor de laatste cadeaus. De markt hoort bij het WinterGoud-programma en is dus goed te combineren met de winterse evenementen in de stad. Haren ligt een kort fiets- of busritje ten zuiden van de stad.' },
         url: 'https://www.ervaarharen.nl/event/kerstmarkt-haren/'
+    },
+    {
+        id: 'schaatshuisplein-haren-2026',
+        date: '2026-12-14',
+        endDate: '2026-12-27',
+        // Dates and hours per the city's WinterGoud programme page
+        // (wintergoud.nl/programma/schaatshuisplein, read 5 December 2026),
+        // which lists opening hours per day; the dates (14 - 27 December, The
+        // Gym's Chris Hessels organising, curling competition 14 - 18 Dec,
+        // disco skating on the 18th) also match the Groninger Ondernemers
+        // Courant's report. The organiser's own "Schaatshuisplein 2026
+        // Agenda" on instagram.com/schaatshuisplein (owner's screenshot, 6
+        // December 2026) confirms 14 - 27 December, the curling competition
+        // 14 - 18 Dec, disco skating on the 18th, a kids' Christmas film on
+        // the 24th and "1ste en 2de kerstdag gewoon open"; it gives no hours.
+        // The Visit Groningen listing's flat "13:00 - 21:00 daily" disagrees
+        // with WinterGoud's per-day hours and is not used. The covered rink,
+        // the €6 including skates and the free entry to the square come from
+        // the Visit Groningen listing. Most days are 13:00 - 20:00; `hours`
+        // carries the rest.
+        startTime: '13:00',
+        endTime: '20:00',
+        hours: {
+            '2026-12-14': ['18:00', '21:30'],
+            '2026-12-15': ['18:00', '21:30'],
+            '2026-12-16': ['14:00', '21:30'],
+            '2026-12-17': ['18:00', '21:30'],
+            '2026-12-18': ['14:00', '23:00'],
+            '2026-12-24': ['13:00', '21:00'],
+            '2026-12-25': ['13:00', '16:00'],
+            '2026-12-26': ['13:00', '16:00'],
+            '2026-12-27': ['13:00', '19:00']
+        },
+        free: true,
+        title: { en: 'Schaatshuisplein: covered ice rink in Haren', nl: 'Het Schaatshuisplein' },
+        location: { en: 'Raadhuisplein, Haren', nl: 'Raadhuisplein, Haren' },
+        tip: { en: 'Over the Christmas fortnight, Haren\'s Raadhuisplein becomes a winter square with a small ice rink, and it is all covered, so rain and wind do not spoil it. Skating costs €6 including skate hire (bring gloves), and there are three curling lanes if you want to challenge friends or colleagues; a curling competition runs from the 14th to the 18th, and the 18th is a disco-skating night. Walking onto the square is free: there is an après-ski area with bars and warm drinks, and a little cinema showing children\'s films, with a Christmas film for kids on the 24th. It stays open on Christmas Day and Boxing Day. Hours change by the day: evenings only (18:00 to 21:30) on the 14th, 15th and 17th, from 14:00 on the 16th and 18th, mostly 13:00 to 20:00 after that, and shorter over Christmas, so check the WinterGoud page before you go.', nl: 'Rond de kerst wordt het Raadhuisplein in Haren twee weken lang een winterplein met een ijsbaantje, helemaal overdekt, dus regen en wind maken niet uit. Schaatsen kost €6 inclusief huurschaatsen (handschoenen niet vergeten), en op drie curlingbanen daag je vrienden of collega\'s uit; van 14 tot en met 18 december is er een curlingcompetitie en op de 18e discoschaatsen. Het plein op lopen is gratis: er is een après-skiplein met barretjes en warme drankjes, en een minibios met kinderfilms, op 24 december met een kerstfilm voor kinderen. Op eerste en tweede kerstdag is het gewoon open. De openingstijden wisselen per dag: op 14, 15 en 17 december alleen \'s avonds (18.00 tot 21.30 uur), op 16 en 18 december vanaf 14.00 uur, daarna meestal van 13.00 tot 20.00 uur en korter rond kerst, dus kijk voor je gaat even op de WinterGoud-pagina.' },
+        url: 'https://wintergoud.nl/programma/schaatshuisplein'
+    },
+    {
+        id: 'kidsfeest-kersttruibingo-haren-2026',
+        date: '2026-12-12',
+        // The organiser's "Schaatshuisplein 2026 Agenda" on
+        // instagram.com/schaatshuisplein (owner's screenshot, 6 December 2026)
+        // lists "Het Grootste Kidssneeuwfeest van Haren" and "De Foutste
+        // Kersttrui Bingo van Haren", both on 12 December. RTV Noord's
+        // WinterGoud overview (read 6 December 2026) and the WinterGoud
+        // programme run them as one evening on the Raadhuisplein, 19:00 -
+        // 21:00, with skating, bingo, a snow cannon, a DJ and popcorn. No price
+        // is published, so `free` is left unset.
+        startTime: '19:00',
+        endTime: '21:00',
+        kidFriendly: true,
+        title: { en: 'Kids\' snow party and ugly Christmas jumper bingo, Haren', nl: 'Grootste Kidssneeuwfeest en Foutste Kersttrui Bingo van Haren' },
+        location: { en: 'Raadhuisplein, Haren', nl: 'Raadhuisplein, Haren' },
+        tip: { en: 'Two days before the Schaatshuisplein opens properly, the Raadhuisplein in Haren throws a winter evening for families: a snow cannon, a DJ, popcorn and skating for the kids, and bingo for the grown-ups, who are expected to turn up in their ugliest Christmas jumper. It runs from 19:00 to 21:00. Check the Schaatshuisplein Instagram for the latest details before you go.', nl: 'Twee dagen voordat het Schaatshuisplein echt opengaat, is het Raadhuisplein in Haren een avond lang een winterfeest voor gezinnen: een sneeuwkanon, een dj, popcorn en schaatsen voor de kinderen, en bingo voor de volwassenen, die in hun foutste kersttrui komen. Het duurt van 19.00 tot 21.00 uur. Kijk voor je gaat even op de Instagram van het Schaatshuisplein voor het laatste nieuws.' },
+        url: 'https://www.instagram.com/schaatshuisplein/'
+    },
+    {
+        id: 'hortus-plantenmarkt-2027',
+        date: '2027-05-02',
+        // Per www.hortusharen.nl/agenda/plantenmarkt-hortus-botanicus-haren
+        // (read 2 December 2026): Sunday 2 May 2027, 10:00 - 16:00; adults
+        // €7.50, ages 6 - 17 €4, up to 5 free, Stadjerspas €2.50. A yearly
+        // market on a spring Sunday, so it floats: never mark it annual.
+        startTime: '10:00',
+        endTime: '16:00',
+        title: { en: 'Hortus Plant Market', nl: 'Hortus Plantenmarkt' },
+        location: { en: 'Hortus Botanicus Haren, Kerklaan 34, Haren', nl: 'Hortus Botanicus Haren, Kerklaan 34, Haren' },
+        tip: { en: 'The yearly plant market at the Hortus in Haren is where gardeners in the north kick off the season: growers from the region sell plants, shrubs and trees, and plant societies and organisations are on hand with advice on planting and biodiversity. There are activities for children and food and drink, and the garden itself is open, so you can wander through the Chinese garden while you are there. Entry is €7.50 for adults, €4 for ages 6 to 17, free up to 5, and €2.50 with a Stadjerspas. Bring a bag or a bike crate for whatever you buy.', nl: 'De jaarlijkse plantenmarkt in de Hortus in Haren is voor veel tuinliefhebbers in het noorden de start van het tuinseizoen: kwekers uit de regio verkopen planten, heesters en bomen, en plantenverenigingen en organisaties geven advies over beplanting en biodiversiteit. Er is wat te doen voor kinderen, er is eten en drinken, en de Hortus zelf is open, dus je loopt meteen even door de Chinese Tuin. Toegang €7,50 voor volwassenen, €4 voor 6 tot en met 17 jaar, gratis tot en met 5 jaar en €2,50 met de Stadjerspas. Neem een tas of fietskrat mee voor je aankopen.' },
+        url: 'https://www.hortusharen.nl/agenda/plantenmarkt-hortus-botanicus-haren/'
     },
     {
         id: 'sinterklaasfestival-haren-2026',
