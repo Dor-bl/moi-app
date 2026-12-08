@@ -64,6 +64,7 @@ export default [
         GRONINGS_WORDS: "readonly",
         WORD_PROGRESS_KEY: "readonly",
         wordForDate: "readonly",
+        wordAudioSrc: "readonly",
         quizOptionsFor: "readonly",
         readWordProgress: "readonly",
         recordWordAnswer: "readonly",
