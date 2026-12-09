@@ -706,6 +706,17 @@ const EVENTS = [
         url: 'https://esns.nl/en/'
     },
     {
+        id: 'noorderzon-2027',
+        date: '2027-08-19',
+        endDate: '2027-08-29',
+        // Per www.noorderzon.nl (read 9 December 2026): "Art to the people
+        // 19 - 29 augustus 2027". No programme or ticket details yet.
+        title: { en: 'Noorderzon Performing Arts Festival', nl: 'Noorderzon Performing Arts Festival' },
+        location: { en: 'Noorderplantsoen and venues across the city', nl: 'Noorderplantsoen en podia door de stad' },
+        tip: { en: 'Eleven days of international performing arts, local talent, talks and interactive performances at the end of summer, in the city and in the Noorderplantsoen, which becomes the festival\'s heart. The 2026 edition drew more than 150,000 visitors, so it is the moment the whole city comes out before the academic year starts. The 2027 programme has not been announced yet.', nl: 'Elf dagen internationale podiumkunst, lokaal talent, gesprekken en interactieve voorstellingen aan het eind van de zomer, in de stad en in het Noorderplantsoen, dat het hart van het festival wordt. De editie van 2026 trok ruim 150.000 bezoekers, dus dit is hét moment waarop heel Stad naar buiten komt, vlak voordat het studiejaar begint. Het programma voor 2027 is nog niet bekend.' },
+        url: 'https://www.noorderzon.nl/'
+    },
+    {
         id: 'wijnfestival-groningen-2026',
         date: '2026-09-25',
         endDate: '2026-09-27',
@@ -1648,6 +1659,21 @@ const EVENTS = [
         title: { en: 'WinterWelVaart Slochteren', nl: 'WinterWelVaart Slochteren' },
         location: { en: 'Harbour by the Fraeylemaborg, Slochteren', nl: 'Haven bij de Fraeylemaborg, Slochteren' },
         tip: { en: 'For the first time, WinterWelVaart also moors in Slochteren, the same weekend as the city edition. Lit-up ships in the harbour by the Fraeylemaborg carry music, poetry, art and heritage from Midden-Groningen, plus creative activities for children. Free. The new footbridge links the harbour to the estate, so it pairs well with Mirakel, the light trail in the Fraeylemaborg park. No opening hours have been published yet, so check winterwelvaart.nl before you go.', nl: 'Voor het eerst meert WinterWelVaart ook aan in Slochteren, hetzelfde weekend als de editie in Stad. Op verlichte schepen in de haven bij de Fraeylemaborg vind je muziek, poëzie, kunst en erfgoed uit Midden-Groningen, en creatieve activiteiten voor kinderen. Gratis. Via de nieuwe loopbrug sta je zo op het landgoed, dus het is goed te combineren met Mirakel, de lichtroute in het park van de Fraeylemaborg. De openingstijden zijn nog niet bekend, dus kijk even op winterwelvaart.nl voordat je gaat.' },
+        url: 'https://winterwelvaart.nl/regio'
+    },
+    {
+        id: 'winterwelvaart-zoutkamp-2026',
+        date: '2026-12-19',
+        // Per winterwelvaart.nl (home) and /regio (read 9 December 2026):
+        // "Zoutkamp & Sappemeer 19 december"; in Zoutkamp the programme runs
+        // on lit-up ships in the inner harbour, in the Visserijmuseum and at
+        // cafés, "De toegang is gratis". No opening hours are published, so
+        // none are set. The same day's Sappemeer stop (Werf Wolthuis) is left
+        // out: the page gives its venue but no programme or price.
+        free: true,
+        title: { en: 'WinterWelVaart Zoutkamp', nl: 'WinterWelVaart Zoutkamp' },
+        location: { en: 'Inner harbour and Visserijmuseum, Zoutkamp', nl: 'Binnenhaven en Visserijmuseum, Zoutkamp' },
+        tip: { en: 'A week after the city edition, WinterWelVaart moors in the old fishing harbour of Zoutkamp on the Lauwersmeer. Lit-up ships, the fishing museum and the harbour cafés fill up with music, art and culture for young and old. Free entry. No opening hours have been published yet, so check winterwelvaart.nl before you make the trip.', nl: 'Een week na de editie in Stad meert WinterWelVaart aan in de oude vissershaven van Zoutkamp aan het Lauwersmeer. Op verlichte schepen, in het Visserijmuseum en in de kroegen aan de haven is er muziek, kunst en cultuur voor jong en oud. De toegang is gratis. De openingstijden zijn nog niet bekend, dus kijk even op winterwelvaart.nl voordat je erheen rijdt.' },
         url: 'https://winterwelvaart.nl/regio'
     },
     {
