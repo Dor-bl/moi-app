@@ -731,6 +731,47 @@ body[data-list-filtered="true"] .word-of-day {
     margin: 0;
 }
 
+/* The word and its listen button on one line; the button drops below a word
+   too long to share it with on a phone. */
+.word-term-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+}
+
+.word-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: none;
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.word-listen:hover,
+.word-listen:focus-visible {
+    border-color: var(--primary-color);
+    background-color: rgba(var(--primary-rgb), 0.08);
+}
+
+.word-listen:active {
+    transform: scale(0.97);
+}
+
+.word-voice {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin: -0.25rem 0 0;
+}
+
 .word-prompt {
     font-size: 0.875rem;
     color: var(--text-light);

@@ -797,6 +797,10 @@ let wordExpanded = false;
 let wordSetting = readWordSetting();
 
 const WORD_CHEVRON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+const WORD_SPEAKER = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+// The clip being played, made on the first tap rather than with the card, so a
+// visit that never asks to hear the word never downloads it.
+let wordAudio = null;
 
 function updateWordSettingButtons() {
     wordSettingBtns.forEach(btn => {
@@ -940,7 +944,29 @@ function renderWordOfDay() {
     term.className = 'word-term';
     term.lang = 'gos';
     term.textContent = word.word;
-    card.appendChild(term);
+    const audioSrc = wordAudioSrc(word);
+    if (audioSrc) {
+        // Before the answer as well as after: hearing a word gives away how it
+        // sounds, not what it means.
+        const row = document.createElement('div');
+        row.className = 'word-term-row';
+        const listen = document.createElement('button');
+        listen.type = 'button';
+        listen.className = 'word-listen';
+        const label = document.createElement('span');
+        label.textContent = t.wordListen;
+        listen.insertAdjacentHTML('afterbegin', WORD_SPEAKER);
+        listen.appendChild(label);
+        row.append(term, listen);
+        // Next to the button, not after the answer: a learner should know the
+        // voice is a computer's before copying it.
+        const voice = document.createElement('p');
+        voice.className = 'word-voice';
+        voice.textContent = t.wordVoiceNote;
+        card.append(row, voice);
+    } else {
+        card.appendChild(term);
+    }
 
     const prompt = document.createElement('p');
     prompt.className = 'word-prompt';
@@ -1063,6 +1089,26 @@ function toggleWordExpanded() {
     // The control that was pressed is gone with the re-render; land on its
     // counterpart so a keyboard user is not dropped on <body>.
     wordOfDaySection.querySelector(wordExpanded ? '.word-toggle' : '.word-strip')?.focus({ preventScroll: true });
+}
+
+function playWordAudio() {
+    const src = wordQuiz && wordAudioSrc(wordQuiz.word);
+    if (!src) return;
+    // One element for the page view, reused while the word stays the same, so
+    // a second tap replays from the cached clip instead of fetching it again.
+    // An element whose load failed (offline, say) stays failed, so a later tap
+    // starts a fresh one rather than replaying the error.
+    if (!wordAudio || wordAudio.dataset.src !== src || wordAudio.error) {
+        wordAudio?.pause();
+        wordAudio = new Audio(src);
+        wordAudio.dataset.src = src;
+    }
+    wordAudio.currentTime = 0;
+    // play() rejects when the clip cannot load (offline, say) or the browser
+    // refuses; the button simply does nothing then, as there is nothing to fix.
+    wordAudio.play().catch(() => {});
+    // Optional call: an ad blocker can block js/analytics.js outright.
+    window.va?.('event', { name: 'word_listen' });
 }
 
 function handleWordOptionClick(button) {
@@ -2146,6 +2192,10 @@ function setupEventListeners() {
             const button = e.target.closest('.word-option');
             if (button) {
                 handleWordOptionClick(button);
+                return;
+            }
+            if (e.target.closest('.word-listen')) {
+                playWordAudio();
                 return;
             }
             if (e.target.closest('.word-nudge-btn')) {
