@@ -509,9 +509,11 @@ const BUCKET_LIST = [
     },
     {
         id: '61',
-        // A dish, not a venue. This reuses the Vismarkt pin from item '20',
-        // the market square in the middle of town where the shopping happens.
-        coords: [53.2166, 6.5652],
+        // A dish, not a venue, so this is a central stand-in on the Vismarkt.
+        // It sits ~33 m east of item '20' rather than on the identical point,
+        // because markers with identical coords stack and only the top one
+        // can be clicked.
+        coords: [53.2166, 6.5657],
         category: { en: 'Food & Drink', nl: 'Eten & Drinken' },
         title: { en: 'Eat a bowl of krentjebrij', nl: 'Eet een kommetje krentjebrij' },
         tip: { en: "Ask a Groninger what their grandmother made for dessert and there is a good chance the answer is krentjebrij: a deep-red, slightly jelly-like pudding of barley cooked in redcurrant or blackcurrant juice, with currants and raisins stirred through. It looks odd the first time and tastes like a cross between porridge and warm fruit jam. You don't need a grandmother to try it: supermarkets in the north sell it ready-made in a carton under the name Bessola, in the chilled section with the yoghurt and vla. Eat it cold straight from the fridge, or warm it up on a grey winter evening. If someone brings out a homemade pot, that is the version to remember.", nl: "Vraag een Groninger wat oma vroeger als toetje maakte en de kans is groot dat het krentjebrij was: een dieprode, licht gelei-achtige pap van gort, gekookt in rode- of zwartebessensap, met krenten en rozijnen erdoor. De eerste keer ziet het er een beetje vreemd uit, en het smaakt als iets tussen pap en warme jam in. Je hebt er geen oma voor nodig: supermarkten in het noorden verkopen het kant-en-klaar in een pak, als Bessola, in het koelvak tussen de yoghurt en de vla. Eet het koud uit de koelkast, of warm het op op een grauwe winteravond. En zet iemand een zelfgemaakte pan op tafel, dan is dat de versie die je onthoudt." }
