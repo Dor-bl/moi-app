@@ -71,7 +71,7 @@ The five categories, exactly as they appear in `js/data.js`:
 ## What else the change has to touch
 
 - **`README.md`** hardcodes the item count in two places — the map feature bullet
-  ("all NN locations") and the list bullet ("**NN Curated Groningen Bucket List
+  ("all NN items") and the list bullet ("**NN Curated Groningen Bucket List
   Items**"). Read whatever numbers are currently there and bump both; never assume the
   count, since it moves every time a suggestion is merged.
 - **`MILESTONES`** needs no change — its top tier is derived from `BUCKET_LIST.length`.
