@@ -506,6 +506,17 @@ const BUCKET_LIST = [
         tip: { en: "Standard Dutch gets you through the supermarket, but sooner or later a neighbour, a farmer at the market or your colleague's grandmother switches to Gronings, and you are lost again. The University of Groningen and the Centrum Groninger Taal & Cultuur made a free online course for exactly that moment: about four weeks at your own pace, told as a romantic comedy in which Enno and Iefke road-trip through the province, past places like the terp of Ezinge and Bourtange. It is the natural next step after the Introduction to Dutch course, and nobody expects you to speak it fluently. Saying 'Moi, hou gaait?' instead of 'Hoi, hoe gaat het?' is enough to make someone's day.", nl: "Met gewoon Nederlands kom je de supermarkt wel door, maar vroeg of laat schakelt een buurman, een boer op de markt of de oma van een collega over op Gronings, en dan sta je weer met je mond vol tanden. De Rijksuniversiteit en het Centrum Groninger Taal & Cultuur maakten precies daarvoor een gratis online cursus: zo'n vier weken in je eigen tempo, verteld als romantische komedie waarin Enno en Iefke een roadtrip door de provincie maken, langs plekken als de wierde van Ezinge en Bourtange. Het is de logische volgende stap na de cursus Introduction to Dutch, en niemand verwacht dat je het vloeiend spreekt. 'Moi, hou gaait?' in plaats van 'Hoi, hoe gaat het?' is genoeg om iemands dag goed te maken." },
         url: 'https://www.rug.nl/society-business/knowledge-and-learning/mooc/courses/2025/cursus-gronings',
         urlLabel: { en: 'Moi! Welkom in Grunnen Course 🗣️', nl: 'Cursus Moi! Welkom in Grunnen 🗣️' }
+    },
+    {
+        id: '61',
+        // A dish, not a venue, so this is a central stand-in on the Vismarkt.
+        // It sits ~33 m east of item '20' rather than on the identical point,
+        // because markers with identical coords stack and only the top one
+        // can be clicked.
+        coords: [53.2166, 6.5657],
+        category: { en: 'Food & Drink', nl: 'Eten & Drinken' },
+        title: { en: 'Eat a bowl of krentjebrij', nl: 'Eet een kommetje krentjebrij' },
+        tip: { en: "Ask a Groninger what their grandmother made for dessert and there is a good chance the answer is krentjebrij: a deep-red, slightly jelly-like pudding of barley cooked in redcurrant or blackcurrant juice, with currants and raisins stirred through. It looks odd the first time and tastes like a cross between porridge and warm fruit jam. You don't need a grandmother to try it: supermarkets in the north sell it ready-made in a carton under the name Bessola, in the chilled section with the yoghurt and vla. Eat it cold straight from the fridge, or warm it up on a grey winter evening. If someone brings out a homemade pot, that is the version to remember.", nl: "Vraag een Groninger wat oma vroeger als toetje maakte en de kans is groot dat het krentjebrij was: een dieprode, licht gelei-achtige pap van gort, gekookt in rode- of zwartebessensap, met krenten en rozijnen erdoor. De eerste keer ziet het er een beetje vreemd uit, en het smaakt als iets tussen pap en warme jam in. Je hebt er geen oma voor nodig: supermarkten in het noorden verkopen het kant-en-klaar in een pak, als Bessola, in het koelvak tussen de yoghurt en de vla. Eet het koud uit de koelkast, of warm het op op een grauwe winteravond. En zet iemand een zelfgemaakte pan op tafel, dan is dat de versie die je onthoudt." }
     }
 ];
 
