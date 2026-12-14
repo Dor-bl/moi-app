@@ -16,6 +16,7 @@ export function loadWordsModule({ localStorage } = {}) {
             GRONINGS_WORDS,
             WORD_PROGRESS_KEY,
             wordForDate,
+            wordAudioSrc,
             quizOptionsFor,
             readWordProgress,
             recordWordAnswer,
