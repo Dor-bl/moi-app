@@ -1427,6 +1427,52 @@ const EVENTS = [
         url: 'https://www.instagram.com/schaatshuisplein/'
     },
     {
+        id: 'snertwandeling-niehove-2026',
+        date: '2026-12-27',
+        startTime: '13:00',
+        endTime: '17:00',
+        title: { en: 'Pea soup walk in Niehove (Snertwandeling)', nl: 'Snertwandeling Niehove en Humsterland' },
+        location: { en: 'Niehove church, Kerkstraat 1, Niehove', nl: 'Kerk Niehove, Kerkstraat 1, Niehove' },
+        tip: { en: 'Close out the year the Dutch way: a guided 7.5 km winter walk around the mound village of Niehove and the former island of Humsterland, then a bowl of snert (thick pea soup, also vegetarian) and live music in the church. It costs €10, or €5 for children up to 12. Places are limited, so sign up on the website first. No dogs.', nl: 'Sluit het jaar af met een echte snertwandeling: met een gids loop je 7,5 km rond het wierdedorp Niehove en over het voormalige eiland Humsterland. Daarna warm je in de kerk op met een kop snert (ook vegetarisch) en livemuziek. Kosten: €10, kinderen tot 12 jaar €5. Het aantal plekken is beperkt, dus meld je vooraf aan via de website. Honden kunnen niet mee.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/snertwandeling-niehove-en-humsterland/'
+    },
+    {
+        id: 'winterdoemiddag-reitdiep-2027',
+        date: '2027-01-02',
+        startTime: '14:00',
+        endTime: '16:00',
+        free: true,
+        kidFriendly: true,
+        title: { en: 'Winter craft afternoon for kids', nl: 'Winterdoemiddag voor kinderen' },
+        location: { en: 'Reitdiep visitor centre, Wolddijk 103', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103' },
+        tip: { en: 'A cosy afternoon of winter crafts at the Reitdiep visitor centre, just outside the city, for children aged 4 and up. Make something nice for yourself or a treat for the birds. It is free for children and adults, but sign up on the website first. No dogs.', nl: 'Een gezellige knutselmiddag rond het thema winter in Bezoekerscentrum Reitdiep, net buiten de stad, voor kinderen vanaf 4 jaar. Maak iets leuks voor jezelf of iets lekkers voor de vogels. Gratis voor kinderen en volwassenen, maar meld je wel even aan via de website. Honden kunnen niet mee.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/winterdoemiddag-4/'
+    },
+    {
+        id: 'tuinvogelwandeling-hortus-2027',
+        date: '2027-01-30',
+        startTime: '11:15',
+        endTime: '12:45',
+        title: { en: 'Garden bird walk at the Hortus', nl: 'Tuinvogelwandeling in de Hortus' },
+        location: { en: 'Hortus Botanicus Haren, Kerklaan 34', nl: 'Hortus Botanicus Haren, Kerklaan 34' },
+        tip: { en: 'On the last weekend of January people all over the Netherlands count the birds in their garden for the Nationale Tuinvogeltelling. Two bird experts help you warm up for it on a walk through the Hortus, looking for tits, finches and robins, and with luck a green woodpecker or a hawfinch. Beginners are welcome. It costs €8.50 including entry, and you have to sign up in advance. Bring binoculars if you have them.', nl: 'In het laatste weekend van januari telt heel Nederland de vogels in de tuin voor de Nationale Tuinvogeltelling. In de Hortus kom je alvast in de stemming: met twee vogelkenners ga je op zoek naar mezen, vinken en roodborsten, en met wat geluk een groene specht of een appelvink. Ook leuk als je nog weinig van vogels weet. Kosten: €8,50, inclusief entree. Aanmelden is verplicht. Neem een verrekijker mee als je die hebt.' },
+        url: 'https://www.hortusharen.nl/agenda/tuinvogelwandeling/'
+    },
+    {
+        id: 'winterlicht-hortus-2027',
+        date: '2027-02-13',
+        endDate: '2027-02-14',
+        // Per www.hortusharen.nl/winterlicht (read 23 December 2026): "eerste
+        // editie", 17:00 - 21:30 both evenings, entry by time slot. Tickets
+        // were not on sale yet and no price was published.
+        startTime: '17:00',
+        endTime: '21:30',
+        title: { en: 'Winterlicht: evening light walk at the Hortus', nl: 'Winterlicht: avondwandeling in de Hortus' },
+        location: { en: 'Hortus Botanicus Haren, Kerklaan 34', nl: 'Hortus Botanicus Haren, Kerklaan 34' },
+        tip: { en: 'Over Valentine\'s weekend the botanical garden in Haren opens after dark for the first Winterlicht, from 17:00 to 21:30 both evenings. You get a glühwein or hot chocolate at the gate, then follow a lit route past light art, live music and storytelling, with love tea in the Chinese teahouse and a mobile planetarium. Children can decorate biscuits. Entry is by time slot, so check the website for tickets before you go.', nl: 'In het Valentijnsweekend gaat de Hortus in Haren na zonsondergang open voor de allereerste Winterlicht, beide avonden van 17.00 tot 21.30 uur. Bij de ingang krijg je glühwein of warme chocolademelk, daarna wandel je langs lichtkunst, livemuziek en verhalen, met liefdesthee in het Chinese theehuis en een mobiel planetarium. Kinderen kunnen koekjes versieren. Je komt binnen in een tijdslot, dus kijk vooraf op de website voor kaarten.' },
+        url: 'https://www.hortusharen.nl/winterlicht'
+    },
+    {
         id: 'hortus-plantenmarkt-2027',
         date: '2027-05-02',
         // Per www.hortusharen.nl/agenda/plantenmarkt-hortus-botanicus-haren
