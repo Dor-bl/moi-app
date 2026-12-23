@@ -25,6 +25,7 @@
     --primary-rgb: 4, 120, 87;
     --primary-btn-bg: #047857; /* Same as --primary-color here; 5.48:1 with white */
     --accent-color: #B45309; /* Amber-700 with 5.02:1 contrast ratio with white text */
+    --accent-btn-bg: #B45309; /* Same as --accent-color here; 5.02:1 with white */
     --accent-rgb: 180, 83, 9;
     --accent-dark-color: #92400E; /* Amber-800 with 5.88:1 contrast on light badge backgrounds */
     --accent-dark-rgb: 146, 64, 14;
@@ -46,6 +47,7 @@
     --primary-rgb: 16, 185, 129;
     --primary-btn-bg: #047857; /* Darker than --primary-color: #10B981 only reaches ~2.5:1 with white, below AA; Emerald-700 keeps white button text at 5.48:1 */
     --accent-color: #F59E0B;
+    --accent-btn-bg: #B45309; /* Darker than --accent-color: #F59E0B only reaches 2.15:1 with white, below AA; Amber-700 keeps white button text at 5.02:1 */
     --accent-rgb: 245, 158, 11;
     --accent-dark-color: #FBBF24;
     --accent-dark-rgb: 251, 191, 36;
@@ -67,6 +69,7 @@
         --primary-rgb: 16, 185, 129;
         --primary-btn-bg: #047857; /* Darker than --primary-color: #10B981 only reaches ~2.5:1 with white, below AA; Emerald-700 keeps white button text at 5.48:1 */
         --accent-color: #F59E0B;
+        --accent-btn-bg: #B45309; /* Darker than --accent-color: #F59E0B only reaches 2.15:1 with white, below AA; Amber-700 keeps white button text at 5.02:1 */
         --accent-rgb: 245, 158, 11;
         --accent-dark-color: #FBBF24;
         --accent-dark-rgb: 251, 191, 36;
@@ -1416,7 +1419,7 @@ textarea:focus {
 }
 
 .share-btn {
-    background-color: var(--accent-color);
+    background-color: var(--accent-btn-bg);
     color: white;
     margin-bottom: 2rem;
 }

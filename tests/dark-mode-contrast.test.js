@@ -207,3 +207,40 @@ test('dark-mode map popup title stays legible against Leaflet\'s equal-specifici
         await closeServer(server);
     }
 });
+
+// .share-btn painted white text on --accent-color, which dark mode lightens to
+// #F59E0B: 2.15:1 (#244). It now uses --accent-btn-bg, dark in every theme.
+test('Share Milestone button text stays legible in every theme', async () => {
+    const css = await readFile(path.join(REPO_ROOT, 'styles.css'), 'utf8');
+    const browser = await chromium.launch(
+        process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+    );
+    try {
+        const cases = [
+            { label: 'explicit dark theme', themeAttr: 'dark', colorScheme: 'light' },
+            { label: 'system theme, OS set to dark', themeAttr: null, colorScheme: 'dark' },
+            { label: 'explicit light theme', themeAttr: 'light', colorScheme: 'dark' }
+        ];
+        for (const { label, themeAttr, colorScheme } of cases) {
+            const page = await browser.newPage({ colorScheme });
+            await page.setContent(
+                `<!doctype html><html${themeAttr ? ` data-theme="${themeAttr}"` : ''}><body>` +
+                '<button class="btn share-btn">Share Milestone</button></body></html>'
+            );
+            await page.addStyleTag({ content: css });
+            const colors = await page.evaluate(() => {
+                const style = globalThis.getComputedStyle(globalThis.document.querySelector('.share-btn'));
+                return { background: style.backgroundColor, text: style.color };
+            });
+            const ratio = contrastRatio(parseRgb(colors.background), parseRgb(colors.text));
+            assert.ok(
+                ratio >= 4.5,
+                `${label}: share button contrast ratio ${ratio.toFixed(2)}:1 is below WCAG AA (4.5:1) — ` +
+                `background ${colors.background}, text ${colors.text}`
+            );
+            await page.close();
+        }
+    } finally {
+        await browser.close();
+    }
+});
