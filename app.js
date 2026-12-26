@@ -2109,9 +2109,10 @@ function closeProfileModal() {
 
 // Settings and Contact are plain modals: `inert` (set in index.html) keeps the
 // closed dialog out of the tab order, so it is lifted only while open.
-function openSimpleModal(modal) {
+function openSimpleModal(modal, closeBtn) {
     modal.removeAttribute('inert');
     modal.classList.add('active');
+    if (closeBtn) closeBtn.focus();
 }
 
 function closeSimpleModal(modal, opener) {
@@ -2187,7 +2188,7 @@ function setupEventListeners() {
     // Settings Modal events
     if (settingsBtn) {
         settingsBtn.addEventListener('click', () => {
-            openSimpleModal(settingsModal);
+            openSimpleModal(settingsModal, closeSettingsModalBtn);
         });
     }
 
@@ -2639,7 +2640,7 @@ function setupEventListeners() {
         contactFormView.style.display = 'block';
         contactSuccess.style.display = 'none';
         contactForm.reset();
-        openSimpleModal(contactModal);
+        openSimpleModal(contactModal, closeContactModalBtn);
     });
 
     closeContactModalBtn.addEventListener('click', () => {
@@ -2715,6 +2716,16 @@ function setupEventListeners() {
         }
     });
     
+    // Escape does exactly what the × button does, as in the detail dialog.
+    [[settingsModal, settingsBtn], [contactModal, contactBtn]].forEach(([modal, opener]) => {
+        if (!modal) return;
+        modal.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !modal.classList.contains('active')) return;
+            e.preventDefault();
+            closeSimpleModal(modal, opener);
+        });
+    });
+
     [detailModal, profileModal, contactModal, authModal, settingsModal, deleteAccountModal, signOutModal].forEach(modal => {
         if (!modal) return;
         modal.addEventListener('click', (e) => {
