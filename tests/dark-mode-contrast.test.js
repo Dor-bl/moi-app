@@ -244,3 +244,45 @@ test('Share Milestone button text stays legible in every theme', async () => {
         await browser.close();
     }
 });
+
+// textarea had no background or text color of its own, so the Contact message
+// box and the memory note stayed browser-default white in dark mode.
+test('text areas use the theme colors in every theme', async () => {
+    const css = await readFile(path.join(REPO_ROOT, 'styles.css'), 'utf8');
+    const browser = await chromium.launch(
+        process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+    );
+    try {
+        const cases = [
+            { label: 'explicit dark theme', themeAttr: 'dark', colorScheme: 'light' },
+            { label: 'system theme, OS set to dark', themeAttr: null, colorScheme: 'dark' },
+            { label: 'explicit light theme', themeAttr: 'light', colorScheme: 'dark' }
+        ];
+        for (const { label, themeAttr, colorScheme } of cases) {
+            const page = await browser.newPage({ colorScheme });
+            await page.setContent(
+                `<!doctype html><html${themeAttr ? ` data-theme="${themeAttr}"` : ''}><body>` +
+                '<div class="modal-content"><textarea>Moi</textarea></div></body></html>'
+            );
+            await page.addStyleTag({ content: css });
+            const colors = await page.evaluate(() => {
+                const { getComputedStyle, document } = globalThis;
+                const style = getComputedStyle(document.querySelector('textarea'));
+                return {
+                    background: style.backgroundColor,
+                    text: style.color,
+                    placeholder: getComputedStyle(document.querySelector('textarea'), '::placeholder').color,
+                    card: getComputedStyle(document.querySelector('.modal-content')).backgroundColor
+                };
+            });
+            assert.equal(colors.background, colors.card, `${label}: text area background should match the card`);
+            for (const part of ['text', 'placeholder']) {
+                const ratio = contrastRatio(parseRgb(colors.background), parseRgb(colors[part]));
+                assert.ok(ratio >= 4.5, `${label}: text area ${part} contrast ratio ${ratio.toFixed(2)}:1 is below WCAG AA (4.5:1)`);
+            }
+            await page.close();
+        }
+    } finally {
+        await browser.close();
+    }
+});

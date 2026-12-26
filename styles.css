@@ -1380,9 +1380,17 @@ textarea {
     border-radius: 12px;
     font-family: inherit;
     font-size: 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
     resize: none;
     margin-bottom: 1rem;
     transition: border-color 0.2s;
+}
+
+textarea::placeholder,
+.form-group input::placeholder {
+    color: var(--text-light);
+    opacity: 1; /* Firefox dims placeholders by default */
 }
 
 textarea:focus {
