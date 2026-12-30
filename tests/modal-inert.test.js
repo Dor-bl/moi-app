@@ -1,6 +1,7 @@
 // Closed modals must stay out of the keyboard tab order. `.modal-overlay` hides a
 // closed modal with opacity/pointer-events only, so Settings and Contact carry
 // `inert` while closed and app.js lifts it only while they are open (#243).
+// Opening either one moves focus to its × button, and Escape closes it (#318).
 //
 // Prerequisite: run `npx playwright install chromium` on a fresh checkout, or
 // point `PW_CHROMIUM_PATH` at an existing Chromium executable.
@@ -120,6 +121,47 @@ test('closed Settings and Contact modals are inert and never take Tab focus', as
         assert.equal(await page.isVisible('#contactModal.active'), false);
         assert.equal(await isInert('#contactModal'), true);
         assert.equal(await focusedId(), 'contactBtn');
+    } finally {
+        if (browser) await browser.close();
+        server.close();
+    }
+});
+
+test('Settings and Contact take focus on open and close on Escape', async () => {
+    const server = await startAppServer();
+    let browser;
+    try {
+        browser = await chromium.launch(
+            process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+        );
+        const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        await page.goto(`http://127.0.0.1:${server.address().port}/`);
+        await page.waitForSelector('#settingsBtn');
+
+        const focusedId = () => page.evaluate(() => globalThis.document.activeElement.id);
+        const dialogs = [
+            { modal: '#settingsModal', opener: 'settingsBtn', close: 'closeSettingsModal', inner: '#settingsModal [data-theme-option]' },
+            { modal: '#contactModal', opener: 'contactBtn', close: 'closeContactModal', inner: '#contactMessage' }
+        ];
+
+        for (const { modal, opener, close, inner } of dialogs) {
+            // Escape works from the × button, where focus starts, and from a
+            // control further inside the dialog.
+            for (const focusInner of [false, true]) {
+                await page.focus(`#${opener}`);
+                const scrollBefore = await page.evaluate(() => globalThis.scrollY);
+                await page.keyboard.press('Enter');
+                await page.waitForSelector(`${modal}.active`);
+                assert.equal(await focusedId(), close, `${modal} should take focus on open`);
+                assert.equal(await page.evaluate(() => globalThis.scrollY), scrollBefore, `opening ${modal} should not scroll the page`);
+
+                if (focusInner) await page.locator(inner).first().focus();
+                await page.keyboard.press('Escape');
+                assert.equal(await page.locator(`${modal}.active`).count(), 0, `Escape should close ${modal}`);
+                assert.equal(await page.locator(modal).getAttribute('inert'), '');
+                assert.equal(await focusedId(), opener, `closing ${modal} should return focus to its opener`);
+            }
+        }
     } finally {
         if (browser) await browser.close();
         server.close();
