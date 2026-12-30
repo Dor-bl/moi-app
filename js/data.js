@@ -1463,12 +1463,11 @@ const EVENTS = [
     {
         id: 'grensverhalen-bourtange-2027',
         date: '2027-01-16',
-        // Also runs on 21 February 2027, per the organiser's page (30 December 2026).
         startTime: '13:30',
         endTime: '15:30',
         title: { en: 'Border stories walk in Bourtange', nl: 'Wandeling: grensverhalen van Bourtange' },
         location: { en: 'Museum Terra Mora, Bourtange', nl: 'Museum Terra Mora, Bourtange' },
-        tip: { en: 'Bourtange is the star-shaped fortress right on the German border, and this walk of 8 to 9 km goes looking for that border. Guides from Het Groninger Landschap take you past old boundary stones, including the Bentheimer stone from 1784, and partly through Germany, so bring ID and sturdy shoes. It costs €6 for adults and is free for children up to 12. Sign up on the website first. If you can\'t make it, there is another walk on 21 February.', nl: 'Bourtange ligt pal aan de Duitse grens, en tijdens deze wandeling van 8 à 9 kilometer ga je naar die grens op zoek. Met gidsen van Het Groninger Landschap loop je langs oude grenspalen, waaronder de Bentheimer grenspaal uit 1784, en voor een deel door Duitsland. Neem dus je ID mee en trek stevige schoenen aan. Volwassenen betalen €6, kinderen tot 12 jaar lopen gratis mee. Meld je vooraf aan via de website. Kun je niet? Op 21 februari is er nog een wandeling.' },
+        tip: { en: 'Bourtange is the star-shaped fortress right on the German border, and this walk of 8 to 9 km goes looking for that border. Guides from Het Groninger Landschap take you past old boundary stones, including the Bentheimer stone from 1784, and partly through Germany, so bring ID and sturdy shoes. It costs €6 for adults and is free for children up to 12. Sign up on the website first.', nl: 'Bourtange ligt pal aan de Duitse grens, en tijdens deze wandeling van 8 à 9 kilometer ga je naar die grens op zoek. Met gidsen van Het Groninger Landschap loop je langs oude grenspalen, waaronder de Bentheimer grenspaal uit 1784, en voor een deel door Duitsland. Neem dus je ID mee en trek stevige schoenen aan. Volwassenen betalen €6, kinderen tot 12 jaar lopen gratis mee. Meld je vooraf aan via de website.' },
         url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/ontdek-de-grensverhalen-van-bourtange-2/'
     },
     {
@@ -1497,14 +1496,13 @@ const EVENTS = [
     {
         id: 'vogels-kijken-kinderen-reitdiep-2027',
         date: '2027-03-20',
-        // Also runs on 11 April 2027, per the organiser's page (30 December 2026).
         startTime: '14:00',
         endTime: '15:30',
         free: true,
         kidFriendly: true,
         title: { en: 'Birdwatching for kids at the Reitdiep', nl: 'Vogels kijken voor kinderen bij het Reitdiep' },
         location: { en: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen' },
-        tip: { en: 'In spring the meadow birds come back to breed, and the fields around the Reitdiep visitor centre are kept wet and mown less for them. Children aged 8 and up head out with real binoculars to spot them, and can borrow a pair there. Wear wellies or waterproof shoes. It is free, but sign up on the website first. There is a second round on 11 April.', nl: 'In het voorjaar komen de weidevogels terug om te broeden, en de weilanden rond Bezoekerscentrum Reitdiep blijven speciaal voor hen langer nat en worden minder gemaaid. Kinderen vanaf 8 jaar gaan er met een echte verrekijker naar op zoek; heb je er geen, dan kun je er een lenen. Trek laarzen of waterdichte schoenen aan. Gratis, maar meld je wel even aan via de website. Op 11 april is er nog een keer.' },
+        tip: { en: 'In spring the meadow birds come back to breed, and the fields around the Reitdiep visitor centre are kept wet and mown less for them. Children aged 8 and up head out with real binoculars to spot them, and can borrow a pair there. Wear wellies or waterproof shoes. It is free, but sign up on the website first.', nl: 'In het voorjaar komen de weidevogels terug om te broeden, en de weilanden rond Bezoekerscentrum Reitdiep blijven speciaal voor hen langer nat en worden minder gemaaid. Kinderen vanaf 8 jaar gaan er met een echte verrekijker naar op zoek; heb je er geen, dan kun je er een lenen. Trek laarzen of waterdichte schoenen aan. Gratis, maar meld je wel even aan via de website.' },
         url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/vogels-kijken-voor-kinderen-3/'
     },
     {
@@ -1541,6 +1539,28 @@ const EVENTS = [
         location: { en: 'Hortus Botanicus Haren, Kerklaan 34', nl: 'Hortus Botanicus Haren, Kerklaan 34' },
         tip: { en: 'Over Valentine\'s weekend the botanical garden in Haren opens after dark for the first Winterlicht, from 17:00 to 21:30 both evenings. You get a glühwein or hot chocolate at the gate, then follow a lit route past light art, live music and storytelling, with love tea in the Chinese teahouse and a mobile planetarium. Children can decorate biscuits. Entry is by time slot, so check the website for tickets before you go.', nl: 'In het Valentijnsweekend gaat de Hortus in Haren na zonsondergang open voor de allereerste Winterlicht, beide avonden van 17.00 tot 21.30 uur. Bij de ingang krijg je glühwein of warme chocolademelk, daarna wandel je langs lichtkunst, livemuziek en verhalen, met liefdesthee in het Chinese theehuis en een mobiel planetarium. Kinderen kunnen koekjes versieren. Je komt binnen in een tijdslot, dus kijk vooraf op de website voor kaarten.' },
         url: 'https://www.hortusharen.nl/winterlicht'
+    },
+    {
+        id: 'grensverhalen-bourtange-2027-02-21',
+        date: '2027-02-21',
+        startTime: '13:30',
+        endTime: '15:30',
+        title: { en: 'Border stories walk in Bourtange', nl: 'Wandeling: grensverhalen van Bourtange' },
+        location: { en: 'Museum Terra Mora, Bourtange', nl: 'Museum Terra Mora, Bourtange' },
+        tip: { en: 'Bourtange is the star-shaped fortress right on the German border, and this walk of 8 to 9 km goes looking for that border. Guides from Het Groninger Landschap take you past old boundary stones, including the Bentheimer stone from 1784, and partly through Germany, so bring ID and sturdy shoes. It costs €6 for adults and is free for children up to 12. Sign up on the website first.', nl: 'Bourtange ligt pal aan de Duitse grens, en tijdens deze wandeling van 8 à 9 kilometer ga je naar die grens op zoek. Met gidsen van Het Groninger Landschap loop je langs oude grenspalen, waaronder de Bentheimer grenspaal uit 1784, en voor een deel door Duitsland. Neem dus je ID mee en trek stevige schoenen aan. Volwassenen betalen €6, kinderen tot 12 jaar lopen gratis mee. Meld je vooraf aan via de website.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/ontdek-de-grensverhalen-van-bourtange-2/'
+    },
+    {
+        id: 'vogels-kijken-kinderen-reitdiep-2027-04-11',
+        date: '2027-04-11',
+        startTime: '14:00',
+        endTime: '15:30',
+        free: true,
+        kidFriendly: true,
+        title: { en: 'Birdwatching for kids at the Reitdiep', nl: 'Vogels kijken voor kinderen bij het Reitdiep' },
+        location: { en: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen' },
+        tip: { en: 'In spring the meadow birds come back to breed, and the fields around the Reitdiep visitor centre are kept wet and mown less for them. Children aged 8 and up head out with real binoculars to spot them, and can borrow a pair there. Wear wellies or waterproof shoes. It is free, but sign up on the website first.', nl: 'In het voorjaar komen de weidevogels terug om te broeden, en de weilanden rond Bezoekerscentrum Reitdiep blijven speciaal voor hen langer nat en worden minder gemaaid. Kinderen vanaf 8 jaar gaan er met een echte verrekijker naar op zoek; heb je er geen, dan kun je er een lenen. Trek laarzen of waterdichte schoenen aan. Gratis, maar meld je wel even aan via de website.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/vogels-kijken-voor-kinderen-3/'
     },
     {
         id: 'hortus-plantenmarkt-2027',
