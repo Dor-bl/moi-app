@@ -1205,21 +1205,17 @@ const EVENTS = [
         url: 'https://www.hortusharen.nl/agenda/mini-natuur-uitvergroot-in-de-hortus/'
     },
     {
-        id: 'microscoopmiddag-reitdiep-2026',
-        date: '2026-11-14',
-        // Verified on the organiser's page (www.groningerlandschap.nl) on
-        // 13 November 2026: Saturday 14 November 2026, 14:00 - 16:00,
-        // Bezoekerscentrum Reitdiep, "Gratis" for adults and children (members
-        // and non-members alike), sign up via the page, from age 8, no dogs.
-        // kidFriendly follows its "Jeugdactiviteiten" category.
+        id: 'microscoopmiddag-reitdiep-2027',
+        date: '2027-02-06',
+        // Read on the organiser's page on 30 December 2026. Not marked kidFriendly:
+        // it is for curious people from age 8, "met of zonder kinderen".
         startTime: '14:00',
         endTime: '16:00',
-        kidFriendly: true,
         free: true,
         title: { en: 'Microscope afternoon at the Reitdiep visitor centre', nl: 'Microscoopmiddag in Bezoekerscentrum Reitdiep' },
         location: { en: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen' },
-        tip: { en: 'Ever wondered what a butterfly wing or the tiny bones of a mouse look like up close? Het Groninger Landschap sets out microscopes in the lab of its visitor centre on the edge of the city, and you can look at whatever is on the table or bring a find of your own from a walk. Two hours, free for adults and children, aimed at ages 8 and up; sign up on the organiser\'s page first, and leave the dog at home. An easy bike ride out along the Reitdiep. It is the city end of the same Microscopy Day the Hortus in Haren joins the same afternoon.', nl: 'Altijd al willen weten hoe een vlindervleugel of de botjes van een muis er van dichtbij uitzien? Het Groninger Landschap zet in het laboratorium van het bezoekerscentrum aan de rand van Stad microscopen klaar, en je kunt bekijken wat er ligt of je eigen natuurvondst van een wandeling meenemen. Twee uur, gratis voor volwassenen en kinderen, vanaf 8 jaar; even aanmelden via de pagina van de organisator, en honden blijven thuis. Een mooi fietstochtje langs het Reitdiep. Het is de Stadse kant van dezelfde Microscopiedag waar de Hortus in Haren dezelfde middag aan meedoet.' },
-        url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/microscoopmiddag-7/'
+        tip: { en: 'Ever wondered what a butterfly wing or the tiny bones of a mouse look like up close? Het Groninger Landschap sets out microscopes in the lab of its visitor centre on the edge of the city, with insects, feathers and more to look at. You can also bring a find of your own. It is for anyone curious from age 8, with or without children, and it is free. Sign up on the website first, and leave the dog at home.', nl: 'Altijd al willen weten hoe een vlindervleugel of de botjes van een muis er van dichtbij uitzien? Het Groninger Landschap zet in het laboratorium van het bezoekerscentrum aan de rand van Stad microscopen klaar, met insecten, veren en nog veel meer. Je eigen natuurvondst meenemen mag ook. Voor iedereen vanaf 8 jaar die nieuwsgierig is, met of zonder kinderen, en gratis. Meld je wel even aan via de website en laat de hond thuis.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/microscoopmiddag-voor-jong-en-oud/'
     },
     {
         id: 'sinterklaasintocht-groningen-2026',
@@ -1463,6 +1459,64 @@ const EVENTS = [
         location: { en: 'Reitdiep visitor centre, Wolddijk 103', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103' },
         tip: { en: 'A cosy afternoon of winter crafts at the Reitdiep visitor centre, just outside the city, for children aged 4 and up. Make something nice for yourself or a treat for the birds. It is free for children and adults, but sign up on the website first. No dogs.', nl: 'Een gezellige knutselmiddag rond het thema winter in Bezoekerscentrum Reitdiep, net buiten de stad, voor kinderen vanaf 4 jaar. Maak iets leuks voor jezelf of iets lekkers voor de vogels. Gratis voor kinderen en volwassenen, maar meld je wel even aan via de website. Honden kunnen niet mee.' },
         url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/winterdoemiddag-4/'
+    },
+    {
+        id: 'grensverhalen-bourtange-2027',
+        date: '2027-01-16',
+        // Also runs on 21 February 2027, per the organiser's page (30 December 2026).
+        startTime: '13:30',
+        endTime: '15:30',
+        title: { en: 'Border stories walk in Bourtange', nl: 'Wandeling: grensverhalen van Bourtange' },
+        location: { en: 'Museum Terra Mora, Bourtange', nl: 'Museum Terra Mora, Bourtange' },
+        tip: { en: 'Bourtange is the star-shaped fortress right on the German border, and this walk of 8 to 9 km goes looking for that border. Guides from Het Groninger Landschap take you past old boundary stones, including the Bentheimer stone from 1784, and partly through Germany, so bring ID and sturdy shoes. It costs €6 for adults and is free for children up to 12. Sign up on the website first. If you can\'t make it, there is another walk on 21 February.', nl: 'Bourtange ligt pal aan de Duitse grens, en tijdens deze wandeling van 8 à 9 kilometer ga je naar die grens op zoek. Met gidsen van Het Groninger Landschap loop je langs oude grenspalen, waaronder de Bentheimer grenspaal uit 1784, en voor een deel door Duitsland. Neem dus je ID mee en trek stevige schoenen aan. Volwassenen betalen €6, kinderen tot 12 jaar lopen gratis mee. Meld je vooraf aan via de website. Kun je niet? Op 21 februari is er nog een wandeling.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/ontdek-de-grensverhalen-van-bourtange-2/'
+    },
+    {
+        id: 'ontwaken-met-de-ganzen-2027',
+        date: '2027-01-24',
+        // Read on the organiser's page on 30 December 2026: 14 places left.
+        startTime: '07:30',
+        endTime: '09:00',
+        title: { en: 'Waking up with the geese', nl: 'Ontwaken met de ganzen' },
+        location: { en: 'Tunnel at the Waterhuizerweg (Dr. E.H. Ebelsweg/Polderpad), cycle junction 78', nl: 'Tunneltje Waterhuizerweg (Dr. E.H. Ebelsweg/Polderpad), fietsknooppunt 78' },
+        tip: { en: 'Just before sunrise the geese that sleep on the marshes around the Zuidlaardermeer take off in great numbers to go and feed. With Het Groninger Landschap you cycle 7 km and walk a short stretch to be there when it happens. Dress warmly and bring binoculars. It costs €6 for adults and is free for children up to 12. Places are limited, so sign up on the website, and note that it is called off if it freezes.', nl: 'Kort voor zonsopgang stijgen de ganzen die in de rietmoerassen bij het Zuidlaardermeer slapen massaal op om te gaan eten. Met Het Groninger Landschap fiets je 7 kilometer en loop je een klein stukje om daarbij te zijn. Kleed je warm aan en neem een verrekijker mee. Volwassenen betalen €6, kinderen tot 12 jaar gaan gratis mee. Er is beperkt plek, dus meld je aan via de website. Als het vriest, gaat de tocht niet door.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/ontwaken-met-de-ganzen-2/'
+    },
+    {
+        id: 'vogelvoer-maken-reitdiep-2027',
+        date: '2027-01-24',
+        startTime: '14:00',
+        endTime: '16:00',
+        free: true,
+        kidFriendly: true,
+        title: { en: 'Make bird food for the winter', nl: 'Vogelvoer maken' },
+        location: { en: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen' },
+        tip: { en: 'Birds have a hard time finding food in the cold months, so children aged 4 and up can make them something tasty at the Reitdiep visitor centre, and learn a bit about the birds around their own home. Everything they make goes home with them. It is free, but sign up on the website first. No dogs.', nl: 'In de koude maanden vinden vogels maar moeilijk genoeg te eten. In Bezoekerscentrum Reitdiep maken kinderen vanaf 4 jaar iets lekkers voor ze, en leren ze meteen wat over de vogels in hun eigen buurt. Alles wat ze maken, mag mee naar huis. Gratis, maar meld je wel even aan via de website. Honden kunnen niet mee.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/vogelvoer-maken-3/'
+    },
+    {
+        id: 'vogels-kijken-kinderen-reitdiep-2027',
+        date: '2027-03-20',
+        // Also runs on 11 April 2027, per the organiser's page (30 December 2026).
+        startTime: '14:00',
+        endTime: '15:30',
+        free: true,
+        kidFriendly: true,
+        title: { en: 'Birdwatching for kids at the Reitdiep', nl: 'Vogels kijken voor kinderen bij het Reitdiep' },
+        location: { en: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen', nl: 'Bezoekerscentrum Reitdiep, Wolddijk 103, Groningen' },
+        tip: { en: 'In spring the meadow birds come back to breed, and the fields around the Reitdiep visitor centre are kept wet and mown less for them. Children aged 8 and up head out with real binoculars to spot them, and can borrow a pair there. Wear wellies or waterproof shoes. It is free, but sign up on the website first. There is a second round on 11 April.', nl: 'In het voorjaar komen de weidevogels terug om te broeden, en de weilanden rond Bezoekerscentrum Reitdiep blijven speciaal voor hen langer nat en worden minder gemaaid. Kinderen vanaf 8 jaar gaan er met een echte verrekijker naar op zoek; heb je er geen, dan kun je er een lenen. Trek laarzen of waterdichte schoenen aan. Gratis, maar meld je wel even aan via de website. Op 11 april is er nog een keer.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/jeugdactiviteiten/vogels-kijken-voor-kinderen-3/'
+    },
+    {
+        id: 'nacht-van-de-nacht-dollard-2027',
+        date: '2027-10-30',
+        startTime: '19:30',
+        endTime: '22:00',
+        free: true,
+        title: { en: 'Night of the Night at the Dollard', nl: 'Nacht van de Nacht bij de Dollard' },
+        location: { en: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten', nl: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten' },
+        tip: { en: 'The Nacht van de Nacht celebrates the dark, and the Dollard coast is a good place to find it. Guides explain how your eyes adapt and which stars you can see, then you walk without a torch through the reeds of polder Breebaart to the sea dike and back past the old bunkers, perhaps with bats overhead. Afterwards there is time for a warm drink. It is free, but sign up on the website first. No dogs.', nl: 'De Nacht van de Nacht draait om het donker, en dat vind je aan de Dollard volop. Gidsen vertellen hoe je ogen wennen en welke sterren je kunt zien. Daarna loop je zonder zaklamp door het riet van polder Breebaart naar de Dollarddijk en langs de bunkers terug, met wie weet een paar vleermuizen boven je hoofd. Na afloop kun je napraten met iets warms erbij. Gratis, maar meld je wel even aan via de website. Honden kunnen niet mee.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/beleef-de-nacht-van-de-nacht-bij-de-dollard/'
     },
     {
         id: 'tuinvogelwandeling-hortus-2027',
