@@ -655,6 +655,19 @@ const EVENTS = [
         }
     },
     {
+        id: 'flinke-pink-2027',
+        date: '2027-05-14',
+        endDate: '2027-05-17',
+        // Dates and venue per flinkepink.nl, from the owner's screenshot of
+        // 30 December 2026: "14-15-16-17 mei 2027, Pinksteren". The programme
+        // details in the tip are from the Visit Groningen listing. It follows
+        // Pentecost, so it floats: never mark it annual.
+        title: { en: 'Flinke Pink Festival', nl: 'Flinke Pink Festival' },
+        location: { en: 'Evenemententerrein, Leek', nl: 'Evenemententerrein, Leek' },
+        tip: { en: 'Leek, in the west of the province, spends the long Pentecost weekend at its own four-day outdoor festival. There are four areas, partly under cover, each with its own theme, and the music runs from pop and dance to urban and party music. Food trucks and plenty of places to sit make it easy to stay all evening. Check the website for the line-up and tickets.', nl: 'Leek, in het westen van de provincie, viert het lange pinksterweekend met een eigen buitenfestival van vier dagen. Er zijn vier area\'s, deels overdekt en elk met een eigen thema, en de muziek gaat van pop en dance tot urban en feest. Met foodtrucks en genoeg plek om te zitten blijf je zo de hele avond hangen. Kijk op de website voor de line-up en kaarten.' },
+        url: 'https://www.flinkepink.nl/'
+    },
+    {
         id: 'aigrunn-hackathon-2027',
         date: '2027-05-26',
         endDate: '2027-05-27',
