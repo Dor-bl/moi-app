@@ -746,6 +746,91 @@ const EVENTS = [
         url: 'https://esns.nl/en/'
     },
     {
+        id: 'grunnsonic-2027',
+        date: '2027-01-13',
+        endDate: '2027-01-15',
+        // Dates and free entry per grunnsonic.nl, from the owner's screenshot
+        // of 1 January 2027. The Visit Groningen listing runs on
+        // to 16 January; the organiser's dates win. No startTime: only that
+        // listing gives one.
+        free: true,
+        title: { en: 'Grunnsonic', nl: 'Grunnsonic' },
+        location: { en: 'Het Pakhuis, Warhol, Tumult and other city centre venues', nl: 'Het Pakhuis, Warhol, Tumult en andere plekken in de binnenstad' },
+        tip: { en: 'While ESNS brings the European music industry to town, Grunnsonic puts Groningen\'s own bands in front of it, and you can walk in for free without an ESNS ticket. This is the 20th edition, from Wednesday to Friday, spread over cafés and small venues in the city centre. Check the website for who plays where.', nl: 'Terwijl ESNS de Europese muziekwereld naar Stad haalt, laat Grunnsonic horen wat Groningen zelf in huis heeft. Je loopt gratis binnen, ook zonder ESNS-kaartje. Het is de twintigste editie, van woensdag tot en met vrijdag, in cafés en kleine zalen in de binnenstad. Kijk op de website wie waar speelt.' },
+        url: 'https://www.grunnsonic.nl/'
+    },
+    {
+        id: 'iich-groningen-2027',
+        date: '2027-01-02',
+        endDate: '2027-01-09',
+        // Per the programme on iichgroningen.nl, from the owner's screenshot of
+        // 1 January 2027: every day from 2 to 9 January, Grand Prix on the 9th.
+        // The show began on 21 December, but nothing is on the programme for
+        // 1 January, so the entry covers the January run only.
+        title: { en: 'IICH Groningen (international horse show)', nl: 'IICH Groningen (Internationaal Indoor Concours Hippique)' },
+        location: { en: 'MartiniPlaza, Leonard Springerlaan 2', nl: 'MartiniPlaza, Leonard Springerlaan 2' },
+        tip: { en: 'Around New Year MartiniPlaza fills with sand and horses for three weeks of dressage and show jumping, with young northern talent as well as experienced riders. The international jumping runs from Wednesday 6 January and ends with the Grand Prix of Groningen on Saturday 9 January. Check the website for the daily programme and tickets.', nl: 'Rond de jaarwisseling ligt MartiniPlaza vol zand en draait het drie weken lang om dressuur en springen, met jong talent en ervaren ruiters. Het internationale springen begint op woensdag 6 januari, met de Grote Prijs van Groningen op zaterdag 9 januari als slot. Kijk op de website voor het dagprogramma en kaarten.' },
+        url: 'https://www.iichgroningen.nl/'
+    },
+    {
+        id: 'punt-van-reide-2027-01-17',
+        date: '2027-01-17',
+        startTime: '11:00',
+        endTime: '13:30',
+        title: { en: 'Walk on the Punt van Reide', nl: 'Wandeling naar de Punt van Reide' },
+        location: { en: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten', nl: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten' },
+        tip: { en: 'The Punt van Reide is a wild strip of salt marsh sticking out into the Dollard. People once lived here, and munitions were stored here in the Second World War; now it belongs to the birds. The walk is 4 km and ends at the visitor centre, a good place for a hot drink or a bowl of pea soup. It costs €6 for adults and is free for children up to 12. Sign up on the website first, bring binoculars and leave the dog at home.', nl: 'De Punt van Reide is een ruige landtong met kwelders in de Dollard. Ooit woonden hier mensen en in de Tweede Wereldoorlog lag er munitie opgeslagen; nu is het er van de vogels. De wandeling is 4 kilometer en eindigt bij het bezoekerscentrum, een mooie plek voor iets warms of een kommetje snert. Volwassenen betalen €6, kinderen tot 12 jaar gratis. Meld je vooraf aan via de website, neem een verrekijker mee en laat de hond thuis.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/wandeling-naar-de-punt-van-reide-3/'
+    },
+    {
+        id: 'punt-van-reide-2027-01-31',
+        date: '2027-01-31',
+        startTime: '12:00',
+        endTime: '14:30',
+        title: { en: 'Walk on the Punt van Reide', nl: 'Wandeling naar de Punt van Reide' },
+        location: { en: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten', nl: 'Bezoekerscentrum Dollard, Dallingeweersterweg 30, Termunten' },
+        tip: { en: 'The Punt van Reide is a wild strip of salt marsh sticking out into the Dollard. People once lived here, and munitions were stored here in the Second World War; now it belongs to the birds. The walk is 4 km and ends at the visitor centre, a good place for a hot drink or a bowl of pea soup. It costs €6 for adults and is free for children up to 12. Sign up on the website first, bring binoculars and leave the dog at home.', nl: 'De Punt van Reide is een ruige landtong met kwelders in de Dollard. Ooit woonden hier mensen en in de Tweede Wereldoorlog lag er munitie opgeslagen; nu is het er van de vogels. De wandeling is 4 kilometer en eindigt bij het bezoekerscentrum, een mooie plek voor iets warms of een kommetje snert. Volwassenen betalen €6, kinderen tot 12 jaar gratis. Meld je vooraf aan via de website, neem een verrekijker mee en laat de hond thuis.' },
+        url: 'https://www.groningerlandschap.nl/activiteiten/er-op-uit/wandeling-naar-de-punt-van-reide-3/'
+    },
+    {
+        id: 'donald-duck-onthulling-forum-2027',
+        // One-off: the unveiling of a single cover. Delete once it has lapsed.
+        date: '2027-01-17',
+        startTime: '13:15',
+        endTime: '14:00',
+        free: true,
+        title: { en: 'Donald Duck comes to Groningen: cover unveiling', nl: 'Onthulling Donald Duck in Groningen' },
+        location: { en: 'Forum Groningen, Nieuwe Markt 1', nl: 'Forum Groningen, Nieuwe Markt 1' },
+        tip: { en: 'The Dutch weekly Donald Duck is sending the Ducks to Groningen, and the special cover is unveiled at the Forum. The editor-in-chief does the honours with the deputy mayor and the city\'s children\'s mayor, and Donald Duck artist Gerben Valkema is there too. It is free, in the public stands (Publiekstribune).', nl: 'De Ducks komen naar Groningen! In het Forum wordt de speciale cover van het weekblad onthuld door de hoofdredacteur, samen met de locoburgemeester en de kinderburgemeester. Donald Duck-tekenaar Gerben Valkema is er ook bij. Gratis, op de Publiekstribune.' },
+        url: 'https://forum.nl/nl/agenda/talks-events/onthulling-donald-duck-in-groningen'
+    },
+    {
+        id: 'epic-enchanting-forum-2027',
+        date: '2027-01-23',
+        // Forum's page (read 1 January 2027) says 19:00 - 00:00; 23:59 keeps
+        // the last minute inside the same day. Visit Groningen also lists
+        // 24 January, which Forum's page does not.
+        startTime: '19:00',
+        endTime: '23:59',
+        title: { en: 'Epic & Enchanting: A Forum Fantasy Night', nl: 'Epic & Enchanting: A Forum Fantasy Night' },
+        location: { en: 'Forum Groningen, Nieuwe Markt 1', nl: 'Forum Groningen, Nieuwe Markt 1' },
+        tip: { en: 'Three floors of the Forum turn into a fantasy world for one night, complete with roaming orcs. There is a market, a potion bar, music, talks, creative workshops and short Dungeons & Dragons sessions you can join. Tickets cost €27.50. An extra-long D&D session in the afternoon (18+) has its own ticket, or you can buy a combined one.', nl: 'Drie verdiepingen van het Forum veranderen een avond lang in een fantasywereld, compleet met loslopende orcs. Er is een markt, een potion bar, muziek, lezingen, creatieve workshops en korte sessies Dungeons & Dragons waarbij je kunt aanschuiven. Een kaartje kost €27,50. Voor de extra lange D&D-sessie \'s middags (18+) koop je een los ticket of een combiticket.' },
+        url: 'https://forum.nl/nl/agenda/talks-events/epic-enchanting-a-forum-fantasy-night'
+    },
+    {
+        id: 'holocaustherdenking-synagoge-2027',
+        date: '2027-01-31',
+        // Date, start time, doors, free entry and required sign-up per the
+        // synagogue's own sign-up form, from the owner's screenshot of
+        // 1 January 2027. No endTime: only the Visit Groningen listing gives one.
+        startTime: '14:00',
+        free: true,
+        title: { en: 'Holocaust commemoration', nl: 'Holocaustherdenking Groningen' },
+        location: { en: 'Synagoge Groningen, Folkingestraat 60', nl: 'Synagoge Groningen, Folkingestraat 60' },
+        tip: { en: 'An afternoon in the synagogue on the Folkingestraat to remember those who were murdered in the Holocaust and those who survived it. Georgette Schwartz, born in Paris in 1935, shares her memories in an interview with historian Stefan van der Poel, with short speeches and cello music. Doors open at 13:30 and the programme starts at 14:00. It is free, but you have to sign up on the website first.', nl: 'Een middag in de synagoge aan de Folkingestraat ter nagedachtenis aan wie in de Holocaust is vermoord en aan wie de vervolging overleefde. Georgette Schwartz, geboren in Parijs in 1935, deelt haar herinneringen in een interview met historicus Stefan van der Poel, met korte toespraken en cellomuziek. De synagoge is open vanaf 13.30 uur en het programma begint om 14.00 uur. De toegang is gratis, maar aanmelden via de website is verplicht.' },
+        url: 'https://www.synagogegroningen.nl/post/ooggetuige-spreekt-tijdens-holocaustherdenking'
+    },
+    {
         id: 'noorderzon-2027',
         date: '2027-08-19',
         endDate: '2027-08-29',
