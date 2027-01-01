@@ -807,14 +807,14 @@ const EVENTS = [
     {
         id: 'holocaustherdenking-synagoge-2027',
         date: '2027-01-31',
-        // Date, start time, free entry and sign-up per synagogegroningen.nl,
-        // seen through web search on 1 January 2027 because the host is blocked
-        // here. No endTime: only the Visit Groningen listing gives one.
+        // Date, start time, doors, free entry and required sign-up per the
+        // synagogue's own sign-up form, from the owner's screenshot of
+        // 1 January 2027. No endTime: only the Visit Groningen listing gives one.
         startTime: '14:00',
         free: true,
         title: { en: 'Holocaust commemoration', nl: 'Holocaustherdenking Groningen' },
         location: { en: 'Synagoge Groningen, Folkingestraat 60', nl: 'Synagoge Groningen, Folkingestraat 60' },
-        tip: { en: 'An afternoon in the synagogue on the Folkingestraat to remember those who were murdered in the Holocaust and those who survived it. Georgette Schwartz, born in Paris in 1935, shares her memories in an interview with historian Stefan van der Poel, with short speeches and cello music. It is free, but you have to sign up on the website first.', nl: 'Een middag in de synagoge aan de Folkingestraat ter nagedachtenis aan wie in de Holocaust is vermoord en aan wie de vervolging overleefde. Georgette Schwartz, geboren in Parijs in 1935, deelt haar herinneringen in een interview met historicus Stefan van der Poel, met korte toespraken en cellomuziek. De toegang is gratis, maar aanmelden via de website is verplicht.' },
+        tip: { en: 'An afternoon in the synagogue on the Folkingestraat to remember those who were murdered in the Holocaust and those who survived it. Georgette Schwartz, born in Paris in 1935, shares her memories in an interview with historian Stefan van der Poel, with short speeches and cello music. Doors open at 13:30 and the programme starts at 14:00. It is free, but you have to sign up on the website first.', nl: 'Een middag in de synagoge aan de Folkingestraat ter nagedachtenis aan wie in de Holocaust is vermoord en aan wie de vervolging overleefde. Georgette Schwartz, geboren in Parijs in 1935, deelt haar herinneringen in een interview met historicus Stefan van der Poel, met korte toespraken en cellomuziek. De synagoge is open vanaf 13.30 uur en het programma begint om 14.00 uur. De toegang is gratis, maar aanmelden via de website is verplicht.' },
         url: 'https://www.synagogegroningen.nl/post/ooggetuige-spreekt-tijdens-holocaustherdenking'
     },
     {
