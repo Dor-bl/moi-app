@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadWordsModule, fakeStorage } from './helpers/load-words.js';
 
 const LANGS = ['en', 'nl'];
@@ -29,6 +32,37 @@ test('every word is complete in both languages and ids are unique', () => {
             if (word.note) assert.ok(word.note[lang]?.trim(), `${word.id}: note missing ${lang}`);
         }
     }
+});
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('a word flagged with audio has its clip, and every clip belongs to a flagged word', () => {
+    const { wordAudioSrc } = loadWordsModule();
+    const flagged = new Set();
+    for (const word of GRONINGS_WORDS) {
+        const src = wordAudioSrc(word);
+        if (!src) {
+            assert.equal(word.audio, undefined, `${word.id}: audio must be true or absent`);
+            continue;
+        }
+        flagged.add(`${word.id}.mp3`);
+        const bytes = fs.readFileSync(path.join(ROOT, src));
+        // An MP3 starts with an ID3 tag or a frame sync; this catches a renamed
+        // WAV or an HTML error page saved under the right name.
+        const isMp3 = bytes.subarray(0, 3).toString('latin1') === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0);
+        assert.ok(isMp3, `${src} is not an MP3`);
+        // One short word: a clip this big means something went wrong in generating it.
+        assert.ok(bytes.length < 40 * 1024, `${src} is ${bytes.length} bytes`);
+    }
+    const files = fs.readdirSync(path.join(ROOT, 'assets/words')).filter(name => name.endsWith('.mp3'));
+    assert.deepEqual(files.filter(name => !flagged.has(name)), [], 'clips with no word flagged to use them');
+});
+
+test('a word without the audio flag has no clip to play', () => {
+    const { wordAudioSrc } = loadWordsModule();
+    assert.equal(wordAudioSrc({ id: 'moi' }), null);
+    assert.equal(wordAudioSrc({ id: 'moi', audio: 'yes' }), null);
+    assert.equal(wordAudioSrc({ id: 'moi', audio: true }), 'assets/words/moi.mp3');
 });
 
 test('the list is long enough that a word does not come back within a month', () => {
