@@ -736,8 +736,8 @@ const EVENTS = [
         id: 'grunnsonic-2027',
         date: '2027-01-13',
         endDate: '2027-01-15',
-        // Dates per grunnsonic.nl, seen through web search on 1 January 2027
-        // because the host is blocked here. The Visit Groningen listing runs on
+        // Dates and free entry per grunnsonic.nl, from the owner's screenshot
+        // of 1 January 2027. The Visit Groningen listing runs on
         // to 16 January; the organiser's dates win. No startTime: only that
         // listing gives one.
         free: true,
@@ -747,16 +747,16 @@ const EVENTS = [
         url: 'https://www.grunnsonic.nl/'
     },
     {
-        id: 'iich-groningen-2026',
-        date: '2026-12-21',
+        id: 'iich-groningen-2027',
+        date: '2027-01-02',
         endDate: '2027-01-09',
-        // Dates per iichgroningen.nl and martiniplaza.nl, seen through web
-        // search on 1 January 2027 because both hosts are blocked here. The
-        // Visit Groningen listing runs on to 10 January; the organiser names
-        // Saturday 9 January as the final day.
+        // Per the programme on iichgroningen.nl, from the owner's screenshot of
+        // 1 January 2027: every day from 2 to 9 January, Grand Prix on the 9th.
+        // The show began on 21 December, but nothing is on the programme for
+        // 1 January, so the entry covers the January run only.
         title: { en: 'IICH Groningen (international horse show)', nl: 'IICH Groningen (Internationaal Indoor Concours Hippique)' },
         location: { en: 'MartiniPlaza, Leonard Springerlaan 2', nl: 'MartiniPlaza, Leonard Springerlaan 2' },
-        tip: { en: 'Around New Year MartiniPlaza fills with sand and horses for three weeks of dressage and show jumping, with young northern talent as well as experienced riders. The international jumping is in the last days, and it ends with the Grand Prix of Groningen on Saturday 9 January. Check the website for the daily programme and tickets.', nl: 'Rond de jaarwisseling ligt MartiniPlaza vol zand en draait het drie weken lang om dressuur en springen, met jong talent en ervaren ruiters. Het internationale springen is in de laatste dagen, met de Grote Prijs van Groningen op zaterdag 9 januari als slot. Kijk op de website voor het dagprogramma en kaarten.' },
+        tip: { en: 'Around New Year MartiniPlaza fills with sand and horses for three weeks of dressage and show jumping, with young northern talent as well as experienced riders. The international jumping runs from Wednesday 6 January and ends with the Grand Prix of Groningen on Saturday 9 January. Check the website for the daily programme and tickets.', nl: 'Rond de jaarwisseling ligt MartiniPlaza vol zand en draait het drie weken lang om dressuur en springen, met jong talent en ervaren ruiters. Het internationale springen begint op woensdag 6 januari, met de Grote Prijs van Groningen op zaterdag 9 januari als slot. Kijk op de website voor het dagprogramma en kaarten.' },
         url: 'https://www.iichgroningen.nl/'
     },
     {
